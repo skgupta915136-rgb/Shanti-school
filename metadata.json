@@ -1,0 +1,6 @@
+{
+  "name": "Shanti School Online Marksheet Portal",
+  "description": "Official online marksheet portal for Shanti Hindi / Marathi Medium & High School (Shanti Shikshan Prachar Mandal, Est. 1970). Students can verify and download marksheets online while administrators manage student results.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

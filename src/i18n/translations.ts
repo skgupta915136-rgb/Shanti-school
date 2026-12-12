@@ -1,0 +1,690 @@
+import type { Language } from '../types/marksheet';
+
+export interface Translations {
+  schoolName: string;
+  schoolShortName: string;
+  organizationName: string;
+  establishedText: string;
+  motto: string;
+  portalSubtitle: string;
+  navStudentPortal: string;
+  navGradingScale: string;
+  navAdminPortal: string;
+  adminLoginBtn: string;
+  adminDashboardBtn: string;
+  logoutBtn: string;
+  languageSwitchLabel: string;
+  heroTitle: string;
+  heroDescription: string;
+  searchCardTitle: string;
+  searchCardHint: string;
+  grNumberLabel: string;
+  grNumberPlaceholder: string;
+  dobLabel: string;
+  searchButton: string;
+  searchingButton: string;
+  validationGrRequired: string;
+  validationDobRequired: string;
+  notFoundTitle: string;
+  notFoundMessage: string;
+  networkErrorTitle: string;
+  networkErrorMessage: string;
+  privacyNote: string;
+  howItWorksTitle: string;
+  howStep1Title: string;
+  howStep1Desc: string;
+  howStep2Title: string;
+  howStep2Desc: string;
+  howStep3Title: string;
+  howStep3Desc: string;
+  gradingSectionTitle: string;
+  gradingSectionSubtitle: string;
+  gradeCol: string;
+  rangeCol: string;
+  remarkCol: string;
+  // Certificate
+  certificateTitle: string;
+  examSwitcherLabel: string;
+  studentNameLabel: string;
+  grNoLabel: string;
+  rollNoLabel: string;
+  classDivLabel: string;
+  academicYearLabel: string;
+  examNameLabel: string;
+  dobFieldLabel: string;
+  mediumLabel: string;
+  subjectCodeCol: string;
+  subjectNameCol: string;
+  maxMarksCol: string;
+  passingMarksCol: string;
+  obtainedMarksCol: string;
+  subjectGradeCol: string;
+  subjectStatusCol: string;
+  totalLabel: string;
+  totalMarksLabel: string;
+  percentageLabel: string;
+  overallGradeLabel: string;
+  finalResultLabel: string;
+  passLabel: string;
+  failLabel: string;
+  remarksLabel: string;
+  classTeacherSig: string;
+  examControllerSig: string;
+  principalSig: string;
+  issuedNotice: string;
+  downloadPdfBtn: string;
+  downloadingPdfBtn: string;
+  printBtn: string;
+  searchAgainBtn: string;
+  // Admin Login
+  adminLoginTitle: string;
+  adminLoginSubtitle: string;
+  emailLabel: string;
+  passwordLabel: string;
+  signInBtn: string;
+  signingInBtn: string;
+  googleSignInBtn: string;
+  orDivider: string;
+  unauthorizedTitle: string;
+  unauthorizedDesc: string;
+  backToStudentPortal: string;
+  securityNotice: string;
+  // Admin Dashboard
+  dashboardTitle: string;
+  dashboardSubtitle: string;
+  addMarksheetBtn: string;
+  importCsvBtn: string;
+  exportCsvBtn: string;
+  kpiTotalStudents: string;
+  kpiTotalMarksheets: string;
+  kpiPassRate: string;
+  kpiActiveClasses: string;
+  classWiseTitle: string;
+  classWiseEmpty: string;
+  studentsCountLabel: string;
+  marksheetsCountLabel: string;
+  recentTitle: string;
+  recentEmpty: string;
+  allRecordsTitle: string;
+  searchTablePlaceholder: string;
+  filterAllClasses: string;
+  filterAllDivisions: string;
+  filterAllResults: string;
+  classBulkPdfTitle: string;
+  classBulkPdfSubtitle: string;
+  classBulkPdfEmpty: string;
+  downloadClassPdfBtn: string;
+  downloadFilteredPdfBtn: string;
+  generatingBulkPdfBtn: string;
+  actionsCol: string;
+  viewAction: string;
+  editAction: string;
+  deleteAction: string;
+  noMatchingRecords: string;
+  // Form Modal
+  createModalTitle: string;
+  editModalTitle: string;
+  saveMarksheetBtn: string;
+  savingBtn: string;
+  cancelBtn: string;
+  addSubjectBtn: string;
+  loadClassPresetBtn: string;
+  confirmDeleteTitle: string;
+  confirmDeleteDesc: string;
+  confirmDeleteBtn: string;
+  clearAllBtn: string;
+  confirmClearAllTitle: string;
+  confirmClearAllDesc: string;
+  confirmClearAllBtn: string;
+  manageAdminsBtn: string;
+  tryDifferentAccountBtn: string;
+  adminRecordsTab: string;
+  // School Data Vault
+  vaultNavBtn: string;
+  vaultEyebrow: string;
+  vaultTitle: string;
+  vaultSubtitle: string;
+  vaultRefreshBtn: string;
+  vaultCreateBackupBtn: string;
+  vaultCreatingBtn: string;
+  vaultFailureAlertTitle: string;
+  vaultBackupFailedPrefix: string;
+  vaultNoLiveRecordsError: string;
+  vaultBackupCreatedSuccess: string;
+  vaultDownloadSuccess: string;
+  vaultDownloadFailed: string;
+  vaultRestoreSuccess: string;
+  vaultRestoreFailed: string;
+  vaultNoteLabel: string;
+  vaultNotePlaceholder: string;
+  vaultAutoBatchInfo: string;
+  vaultLiveCountLabel: string;
+  vaultKpiArchivedStudents: string;
+  vaultKpiBackupFiles: string;
+  vaultImmutableRulesTag: string;
+  vaultKpiLastBackup: string;
+  vaultNoBackupYet: string;
+  vaultKpiNextBackup: string;
+  vaultDueOnNextAdminCheck: string;
+  vaultDailyCadenceSub: string;
+  vaultLatestSnapshotSub: string;
+  vaultSecEncTitle: string;
+  vaultSecEncDesc: string;
+  vaultSecImmutTitle: string;
+  vaultSecImmutDesc: string;
+  vaultSecGcsTitle: string;
+  vaultSecGcsDesc: string;
+  vaultYearBreakdownTitle: string;
+  vaultClassBreakdownTitle: string;
+  vaultNoArchiveDataYet: string;
+  vaultArchiveHistoryTab: string;
+  vaultAuditLogTab: string;
+  vaultNoAuditLogsYet: string;
+  vaultRestoreBtn: string;
+  vaultMarksheetPdfBtn: string;
+  vaultDeleteBtn: string;
+  vaultDeleteConfirmTitle: string;
+  vaultDeleteConfirmDesc: string;
+  vaultDeletingBtn: string;
+  vaultDeleteSuccess: string;
+  vaultDeleteFailed: string;
+  vaultFinderTitle: string;
+  vaultFinderSubtitle: string;
+  vaultFinderGrLabel: string;
+  vaultFinderDobLabel: string;
+  vaultFinderClassLabel: string;
+  vaultFinderAllClasses: string;
+  vaultFinderSearchBtn: string;
+  vaultFinderSearchingBtn: string;
+  vaultFinderClearBtn: string;
+  vaultFinderEmptyPrompt: string;
+  vaultFinderNoMatch: string;
+  vaultFinderRestoreOneBtn: string;
+  vaultFinderRestoreOneSuccess: string;
+  vaultFinderClassClickHint: string;
+  vaultRestoreConfirmTitle: string;
+  vaultRestoreWarningText: string;
+  vaultRestoreModeMissingTitle: string;
+  vaultRestoreModeMissingDesc: string;
+  vaultRestoreModeUpsertTitle: string;
+  vaultRestoreModeUpsertDesc: string;
+  vaultConfirmRestoreBtn: string;
+  vaultRestoringBtn: string;
+  footerCopyright: string;
+  footerRights: string;
+}
+
+export const TRANSLATIONS: Record<Language, Translations> = {
+  en: {
+    schoolName: 'SHANTI HINDI / MARATHI MEDIUM & HIGH SCHOOL',
+    schoolShortName: 'Shanti School',
+    organizationName: 'SHANTI SHIKSHAN PRACHAR MANDAL',
+    establishedText: 'Established : 1970',
+    motto: 'विद्या विनयेन शोभते',
+    portalSubtitle: 'Official Online Examination Result & Marksheet Portal',
+    navStudentPortal: 'Student Portal',
+    navGradingScale: 'Grading System',
+    navAdminPortal: 'Admin Portal',
+    adminLoginBtn: 'Admin Login',
+    adminDashboardBtn: 'Admin Dashboard',
+    logoutBtn: 'Logout',
+    languageSwitchLabel: 'हिन्दी',
+    heroTitle: 'Verify & Download Official Student Marksheets Online',
+    heroDescription:
+      'Access authentic academic marksheets from home using your General Register (GR) Number and Date of Birth. Issued under Shanti Shikshan Prachar Mandal.',
+    searchCardTitle: 'Student Marksheet Search',
+    searchCardHint: 'Enter exact GR Number and Date of Birth to unlock only your record.',
+    grNumberLabel: 'GR Number (General Register No.)',
+    grNumberPlaceholder: 'e.g. SH2026001',
+    dobLabel: 'Date of Birth',
+    searchButton: 'View Marksheet',
+    searchingButton: 'Verifying Record...',
+    validationGrRequired: 'Please enter a valid GR Number (2–32 alphanumeric characters, - or /).',
+    validationDobRequired: 'Please select a valid Date of Birth.',
+    notFoundTitle: 'No Matching Marksheet Found',
+    notFoundMessage:
+      'We could not verify a marksheet for this GR Number and Date of Birth combination. Please check your details or contact the school examination office.',
+    networkErrorTitle: 'Connection Issue',
+    networkErrorMessage: 'Unable to connect to the school marksheet server. Please try again in a moment.',
+    privacyNote:
+      'Privacy Protected: Records are strictly verified by matching both GR Number and Date of Birth. Students cannot browse or view any other student’s marksheet.',
+    howItWorksTitle: 'How to Check Your Marksheet',
+    howStep1Title: '01. Enter GR Number',
+    howStep1Desc: 'Provide your school General Register Number printed on your fee receipt or ID card.',
+    howStep2Title: '02. Verify Date of Birth',
+    howStep2Desc: 'Select your official Date of Birth registered in the school roll.',
+    howStep3Title: '03. Download or Print',
+    howStep3Desc: 'View subject-wise grades and save an official A4 PDF copy immediately.',
+    gradingSectionTitle: 'Official Grading & Evaluation Scale',
+    gradingSectionSubtitle:
+      'Minimum 35% marks in every subject and overall aggregate are required to qualify as PASS.',
+    gradeCol: 'Grade',
+    rangeCol: 'Marks Percentage',
+    remarkCol: 'Performance Level',
+    certificateTitle: 'STATEMENT OF MARKS / PROGRESS REPORT',
+    examSwitcherLabel: 'Select Examination:',
+    studentNameLabel: 'Student Name',
+    grNoLabel: 'GR Number',
+    rollNoLabel: 'Roll Number',
+    classDivLabel: 'Class & Division',
+    academicYearLabel: 'Academic Year',
+    examNameLabel: 'Examination',
+    dobFieldLabel: 'Date of Birth',
+    mediumLabel: 'Medium',
+    subjectCodeCol: 'Code',
+    subjectNameCol: 'Subject',
+    maxMarksCol: 'Max Marks',
+    passingMarksCol: 'Min Pass',
+    obtainedMarksCol: 'Obtained',
+    subjectGradeCol: 'Grade',
+    subjectStatusCol: 'Status',
+    totalLabel: 'Grand Total',
+    totalMarksLabel: 'Total Marks',
+    percentageLabel: 'Percentage',
+    overallGradeLabel: 'Overall Grade',
+    finalResultLabel: 'Final Result',
+    passLabel: 'PASS',
+    failLabel: 'FAIL',
+    remarksLabel: 'Remarks',
+    classTeacherSig: 'Class Teacher',
+    examControllerSig: 'Examination Controller',
+    principalSig: 'Principal',
+    issuedNotice:
+      'This digitally generated marksheet is issued by Shanti Hindi / Marathi Medium & High School for parent and student convenience.',
+    downloadPdfBtn: 'Download Marksheet PDF',
+    downloadingPdfBtn: 'Generating PDF...',
+    printBtn: 'Print Marksheet',
+    searchAgainBtn: 'Search Again',
+    adminLoginTitle: 'Authorized School Administrator Login',
+    adminLoginSubtitle:
+      'Sign in with your authorized school administrator credentials to upload, edit, or remove student marksheets.',
+    emailLabel: 'Administrator Email',
+    passwordLabel: 'Password',
+    signInBtn: 'Sign In to Dashboard',
+    signingInBtn: 'Authenticating...',
+    googleSignInBtn: 'Sign in with Authorized Google Account',
+    orDivider: 'OR',
+    unauthorizedTitle: 'Access Restricted',
+    unauthorizedDesc:
+      'This account is not listed as an authorized school administrator. Please sign in with an authorized administrator email or ask the primary school admin to add your UID to the administrators registry.',
+    backToStudentPortal: 'Return to Student Portal',
+    securityNotice:
+      'Public registration is disabled. Only pre-authorized school administrators can modify examination records.',
+    dashboardTitle: 'Examination Records Administration',
+    dashboardSubtitle: 'Manage student marksheets, class statistics, and examination publications.',
+    addMarksheetBtn: 'Upload Marksheet',
+    importCsvBtn: 'Bulk CSV / PDF Import',
+    exportCsvBtn: 'Export CSV',
+    kpiTotalStudents: 'Total Students',
+    kpiTotalMarksheets: 'Total Marksheets',
+    kpiPassRate: 'Overall Pass Rate',
+    kpiActiveClasses: 'Classes Covered',
+    classWiseTitle: 'Class-wise Student Count',
+    classWiseEmpty: 'No class records uploaded yet.',
+    studentsCountLabel: 'Students',
+    marksheetsCountLabel: 'Marksheets',
+    recentTitle: 'Recently Added & Updated Marksheets',
+    recentEmpty: 'No marksheets uploaded yet. Use "Upload Marksheet" or "Bulk CSV / PDF Import" to add your school records.',
+    allRecordsTitle: 'All Student Marksheets',
+    searchTablePlaceholder: 'Search by student name, GR number, or roll number...',
+    filterAllClasses: 'All Classes',
+    filterAllDivisions: 'All Divisions',
+    filterAllResults: 'All Results',
+    classBulkPdfTitle: 'One-Click Class & Division Bulk PDF Download',
+    classBulkPdfSubtitle: 'Download all marksheets of any class and division together in a single print-ready A4 PDF.',
+    classBulkPdfEmpty: 'Upload marksheets to download class-wise and division-wise bulk PDFs in one click.',
+    downloadClassPdfBtn: 'Download All PDF',
+    downloadFilteredPdfBtn: 'Download Filtered PDF',
+    generatingBulkPdfBtn: 'Generating PDF...',
+    actionsCol: 'Actions',
+    viewAction: 'Preview',
+    editAction: 'Edit',
+    deleteAction: 'Delete',
+    noMatchingRecords: 'No marksheets match the current search or filter criteria.',
+    createModalTitle: 'Upload New Student Marksheet',
+    editModalTitle: 'Edit Student Marksheet',
+    saveMarksheetBtn: 'Save & Publish Marksheet',
+    savingBtn: 'Publishing...',
+    cancelBtn: 'Cancel',
+    addSubjectBtn: 'Add Subject Row',
+    loadClassPresetBtn: 'Load Standard Subjects',
+    confirmDeleteTitle: 'Delete Marksheet Record',
+    confirmDeleteDesc:
+      'Are you sure you want to permanently delete this marksheet? The student will no longer be able to view it in the portal.',
+    confirmDeleteBtn: 'Delete Marksheet',
+    clearAllBtn: 'Clear All',
+    confirmClearAllTitle: 'Delete All Marksheets',
+    confirmClearAllDesc:
+      'Are you sure you want to permanently delete all marksheets from the portal? This action cannot be undone.',
+    confirmClearAllBtn: 'Yes, Delete All',
+    manageAdminsBtn: 'Authorized Admins',
+    tryDifferentAccountBtn: 'Sign in with Another Account',
+    adminRecordsTab: 'Examination Records',
+    vaultNavBtn: 'Data Vault',
+    vaultEyebrow: '1-Year Auto-Expiry Encrypted Archive · Std. 1 – Std. 10',
+    vaultTitle: 'School Data Vault',
+    vaultSubtitle:
+      'Encrypted cloud snapshots of all student marksheets, academic years, and class records — protected for 1 year and automatically deleted after 1 year.',
+    vaultRefreshBtn: 'Refresh Vault',
+    vaultCreateBackupBtn: 'Create Vault Backup Now',
+    vaultCreatingBtn: 'Encrypting & Saving...',
+    vaultFailureAlertTitle: 'Backup / Vault Warning',
+    vaultBackupFailedPrefix: 'Backup failed',
+    vaultNoLiveRecordsError: 'No live marksheet records available to back up yet.',
+    vaultBackupCreatedSuccess: 'Encrypted School Data Vault backup created and verified',
+    vaultDownloadSuccess: 'Decrypted & verified backup downloaded',
+    vaultDownloadFailed: 'Backup download failed',
+    vaultRestoreSuccess: 'Backup restored cleanly',
+    vaultRestoreFailed: 'Backup restore failed',
+    vaultNoteLabel: 'Backup Snapshot Note (Optional)',
+    vaultNotePlaceholder: 'e.g. Annual Final Exam Std 1–10 Archive 2025-26',
+    vaultAutoBatchInfo: 'Auto-backup runs daily & after ≥{count} bulk CSV uploads',
+    vaultLiveCountLabel: 'Live Portal Marksheets',
+    vaultKpiArchivedStudents: 'Archived Students',
+    vaultKpiBackupFiles: 'Total Backup Files',
+    vaultImmutableRulesTag: 'Locked 1 yr · auto-deletes after 1 yr',
+    vaultKpiLastBackup: 'Last Backup Date',
+    vaultNoBackupYet: 'No backup created yet',
+    vaultKpiNextBackup: 'Next Scheduled Backup',
+    vaultDueOnNextAdminCheck: 'Due on active admin session',
+    vaultDailyCadenceSub: 'Automatic 24-hour check + batch trigger',
+    vaultLatestSnapshotSub: 'From latest verified archive',
+    vaultSecEncTitle: 'AES-256-GCM + SHA-256 Verified',
+    vaultSecEncDesc:
+      'Every backup payload is encrypted with AES-256-GCM before saving to Firestore and verified with a SHA-256 integrity digest on download or restore.',
+    vaultSecImmutTitle: '1-Year Auto-Expiry & Audit Trail',
+    vaultSecImmutDesc:
+      'Backups cannot be altered once encrypted, automatically expire after 1 year, and any authorized admin deletion is permanently logged in the audit trail.',
+    vaultSecGcsTitle: 'Firestore TTL Policy Note',
+    vaultSecGcsDesc:
+      'Each backup saves an expiresAt timestamp (+1 year). Expired backups auto-delete when Admin opens; enable Firestore TTL on "expiresAt" in Firebase Console to also purge while closed.',
+    vaultYearBreakdownTitle: 'Academic-Year-Wise Records',
+    vaultClassBreakdownTitle: 'Class-Wise Archived Records (1st to 10th)',
+    vaultNoArchiveDataYet: 'No archived vault backups recorded yet.',
+    vaultArchiveHistoryTab: 'Archive History',
+    vaultAuditLogTab: 'Security Audit Log',
+    vaultNoAuditLogsYet: 'No vault audit entries recorded yet.',
+    vaultRestoreBtn: 'Restore',
+    vaultMarksheetPdfBtn: 'Marksheet PDF',
+    vaultDeleteBtn: 'Delete',
+    vaultDeleteConfirmTitle: 'Delete Backup File',
+    vaultDeleteConfirmDesc:
+      'Are you sure you want to delete this backup snapshot? Live student marksheets will not be affected, and this deletion will be recorded in the Security Audit Log.',
+    vaultDeletingBtn: 'Deleting...',
+    vaultDeleteSuccess: 'Backup deleted from School Data Vault',
+    vaultDeleteFailed: 'Failed to delete backup',
+    vaultFinderTitle: 'Find Student Backup (GR No., DOB & Class-Wise)',
+    vaultFinderSubtitle:
+      'Enter GR Number and Date of Birth to retrieve any student’s backed-up marksheet across archives, or choose/click a class (Std. 1–10) to view class-wise archived records.',
+    vaultFinderGrLabel: 'GR Number',
+    vaultFinderDobLabel: 'Date of Birth',
+    vaultFinderClassLabel: 'Class (Std. 1–10)',
+    vaultFinderAllClasses: 'All Classes',
+    vaultFinderSearchBtn: 'Find in Backup',
+    vaultFinderSearchingBtn: 'Decrypting & Searching...',
+    vaultFinderClearBtn: 'Clear',
+    vaultFinderEmptyPrompt:
+      'Enter a student’s GR Number & Date of Birth (or select any Class 1st–10th) and click "Find in Backup".',
+    vaultFinderNoMatch: 'No archived student marksheet matched your GR Number / Date of Birth / Class.',
+    vaultFinderRestoreOneBtn: 'Restore Student',
+    vaultFinderRestoreOneSuccess: 'Restored student marksheet to live records',
+    vaultFinderClassClickHint: 'Click any class below to view its archived students:',
+    vaultRestoreConfirmTitle: 'Confirm Backup Restore',
+    vaultRestoreWarningText:
+      'Restoring an older archive will verify its AES-256-GCM signature and merge records into the live portal. Unrelated live marksheets outside this backup will NEVER be deleted.',
+    vaultRestoreModeMissingTitle: 'Restore Missing Records Only (Safest)',
+    vaultRestoreModeMissingDesc:
+      'Adds deleted or missing marksheets from the backup while leaving all existing live records untouched.',
+    vaultRestoreModeUpsertTitle: 'Restore Missing + Overwrite Matching Records',
+    vaultRestoreModeUpsertDesc:
+      'Replaces matching marksheet IDs with the backup snapshot and preserves unrelated live records.',
+    vaultConfirmRestoreBtn: 'Confirm & Restore Now',
+    vaultRestoringBtn: 'Decrypting & Restoring...',
+    footerCopyright: 'Shanti Shikshan Prachar Mandal · Shanti Hindi / Marathi Medium & High School',
+    footerRights: 'Established 1970 · Official Online Marksheet Portal',
+  },
+  hi: {
+    schoolName: 'शांति हिंदी / मराठी माध्यम एवं उच्च विद्यालय',
+    schoolShortName: 'शांति विद्यालय',
+    organizationName: 'शांति शिक्षण प्रचार मंडल',
+    establishedText: 'स्थापित : 1970',
+    motto: 'विद्या विनयेन शोभते',
+    portalSubtitle: 'आधिकारिक ऑनलाइन परीक्षा परिणाम एवं अंकपत्र पोर्टल',
+    navStudentPortal: 'छात्र पोर्टल',
+    navGradingScale: 'ग्रेडिंग प्रणाली',
+    navAdminPortal: 'प्रशासन पोर्टल',
+    adminLoginBtn: 'एडमिन लॉगिन',
+    adminDashboardBtn: 'एडमिन डैशबोर्ड',
+    logoutBtn: 'लॉगआउट',
+    languageSwitchLabel: 'English',
+    heroTitle: 'आधिकारिक छात्र अंकपत्र ऑनलाइन देखें और डाउनलोड करें',
+    heroDescription:
+      'घर बैठे अपने जनरल रजिस्टर (GR) नंबर और जन्म तिथि की सहायता से अपना प्रमाणित अंकपत्र प्राप्त करें। शांति शिक्षण प्रचार मंडल द्वारा जारी।',
+    searchCardTitle: 'छात्र अंकपत्र खोजें',
+    searchCardHint: 'केवल अपना परिणाम देखने के लिए सटीक जीआर नंबर और जन्म तिथि दर्ज करें।',
+    grNumberLabel: 'जीआर नंबर (जनरल रजिस्टर नंबर)',
+    grNumberPlaceholder: 'उदा. SH2026001',
+    dobLabel: 'जन्म तिथि',
+    searchButton: 'अंकपत्र देखें',
+    searchingButton: 'सत्यापन हो रहा है...',
+    validationGrRequired: 'कृपया सही जीआर नंबर दर्ज करें (2–32 अक्षर/अंक, - या /)।',
+    validationDobRequired: 'कृपया सही जन्म तिथि चुनें।',
+    notFoundTitle: 'कोई अंकपत्र नहीं मिला',
+    notFoundMessage:
+      'इस जीआर नंबर और जन्म तिथि के लिए कोई अंकपत्र उपलब्ध नहीं है। कृपया विवरण जांचें या विद्यालय परीक्षा कार्यालय से संपर्क करें।',
+    networkErrorTitle: 'कनेक्शन त्रुटि',
+    networkErrorMessage: 'विद्यालय सर्वर से संपर्क नहीं हो सका। कृपया कुछ क्षण बाद पुनः प्रयास करें।',
+    privacyNote:
+      'गोपनीयता सुरक्षित: जीआर नंबर और जन्म तिथि दोनों के मिलान से ही अंकपत्र खुलता है। कोई भी छात्र अन्य छात्रों का रिकॉर्ड नहीं देख सकता।',
+    howItWorksTitle: 'अंकपत्र जांचने की प्रक्रिया',
+    howStep1Title: '01. जीआर नंबर दर्ज करें',
+    howStep1Desc: 'अपने शुल्क रसीद या पहचान पत्र पर अंकित जनरल रजिस्टर नंबर भरें।',
+    howStep2Title: '02. जन्म तिथि सत्यापित करें',
+    howStep2Desc: 'विद्यालय अभिलेख में दर्ज अपनी सही जन्म तिथि चुनें।',
+    howStep3Title: '03. डाउनलोड या प्रिंट करें',
+    howStep3Desc: 'विषयवार अंक देखें और आधिकारिक A4 पीडीएफ तुरंत सेव करें।',
+    gradingSectionTitle: 'आधिकारिक ग्रेडिंग एवं मूल्यांकन प्रणाली',
+    gradingSectionSubtitle:
+      'उत्तीर्ण (PASS) होने के लिए प्रत्येक विषय तथा कुल योग में न्यूनतम 35% अंक अनिवार्य हैं।',
+    gradeCol: 'ग्रेड',
+    rangeCol: 'प्रतिशत सीमा',
+    remarkCol: 'प्रदर्शन स्तर',
+    certificateTitle: 'अंक तालिका / प्रगति पत्रक',
+    examSwitcherLabel: 'परीक्षा चुनें:',
+    studentNameLabel: 'छात्र / छात्रा का नाम',
+    grNoLabel: 'जीआर नंबर',
+    rollNoLabel: 'रोल नंबर',
+    classDivLabel: 'कक्षा एवं विभाग',
+    academicYearLabel: 'शैक्षणिक वर्ष',
+    examNameLabel: 'परीक्षा का नाम',
+    dobFieldLabel: 'जन्म तिथि',
+    mediumLabel: 'माध्यम',
+    subjectCodeCol: 'कोड',
+    subjectNameCol: 'विषय',
+    maxMarksCol: 'पूर्णांक',
+    passingMarksCol: 'न्यूनतम',
+    obtainedMarksCol: 'प्राप्तांक',
+    subjectGradeCol: 'ग्रेड',
+    subjectStatusCol: 'स्थिति',
+    totalLabel: 'कुल योग',
+    totalMarksLabel: 'कुल प्राप्तांक',
+    percentageLabel: 'प्रतिशत',
+    overallGradeLabel: 'समग्र ग्रेड',
+    finalResultLabel: 'अंतिम परिणाम',
+    passLabel: 'उत्तीर्ण (PASS)',
+    failLabel: 'अनुत्तीर्ण (FAIL)',
+    remarksLabel: 'विशेष टिप्पणी',
+    classTeacherSig: 'कक्षा शिक्षक',
+    examControllerSig: 'परीक्षा नियंत्रक',
+    principalSig: 'प्रधानाचार्य',
+    issuedNotice:
+      'यह डिजिटल अंकपत्र शांति हिंदी / मराठी माध्यम एवं उच्च विद्यालय द्वारा छात्रों और अभिभावकों की सुविधा हेतु जारी किया गया है।',
+    downloadPdfBtn: 'अंकपत्र PDF डाउनलोड करें',
+    downloadingPdfBtn: 'PDF बन रहा है...',
+    printBtn: 'अंकपत्र प्रिंट करें',
+    searchAgainBtn: 'पुनः खोजें',
+    adminLoginTitle: 'अधिकृत विद्यालय व्यवस्थापक लॉगिन',
+    adminLoginSubtitle:
+      'छात्र अंकपत्र अपलोड, संपादित या हटाने के लिए अपने अधिकृत व्यवस्थापक खाते से लॉगिन करें।',
+    emailLabel: 'व्यवस्थापक ईमेल',
+    passwordLabel: 'पासवर्ड',
+    signInBtn: 'डैशबोर्ड में लॉगिन करें',
+    signingInBtn: 'सत्यापन जारी है...',
+    googleSignInBtn: 'अधिकृत Google खाते से साइन इन करें',
+    orDivider: 'या',
+    unauthorizedTitle: 'प्रवेश प्रतिबंधित',
+    unauthorizedDesc:
+      'यह खाता अधिकृत विद्यालय व्यवस्थापक के रूप में पंजीकृत नहीं है। कृपया अधिकृत ईमेल से लॉगिन करें।',
+    backToStudentPortal: 'छात्र पोर्टल पर लौटें',
+    securityNotice:
+      'सार्वजनिक पंजीकरण बंद है। केवल अधिकृत विद्यालय प्रशासन ही परीक्षा अभिलेखों में बदलाव कर सकता है।',
+    dashboardTitle: 'परीक्षा अभिलेख प्रबंधन डैशबोर्ड',
+    dashboardSubtitle: 'छात्र अंकपत्र, कक्षावार संख्या और परीक्षा परिणाम प्रबंधित करें।',
+    addMarksheetBtn: 'नया अंकपत्र अपलोड करें',
+    importCsvBtn: 'CSV / PDF से आयात करें',
+    exportCsvBtn: 'CSV निर्यात करें',
+    kpiTotalStudents: 'कुल छात्र',
+    kpiTotalMarksheets: 'कुल अंकपत्र',
+    kpiPassRate: 'उत्तीर्ण प्रतिशत',
+    kpiActiveClasses: 'सक्रिय कक्षाएं',
+    classWiseTitle: 'कक्षावार छात्र संख्या',
+    classWiseEmpty: 'अभी कोई कक्षा रिकॉर्ड अपलोड नहीं है।',
+    studentsCountLabel: 'छात्र',
+    marksheetsCountLabel: 'अंकपत्र',
+    recentTitle: 'हाल ही में जोड़े व अपडेट किए गए अंकपत्र',
+    recentEmpty: 'अभी कोई अंकपत्र उपलब्ध नहीं है। विद्यालय के रिकॉर्ड जोड़ने के लिए "नया अंकपत्र अपलोड करें" या "CSV / PDF से आयात करें" का उपयोग करें।',
+    allRecordsTitle: 'सभी छात्र अंकपत्र',
+    searchTablePlaceholder: 'छात्र का नाम, जीआर नंबर या रोल नंबर खोजें...',
+    filterAllClasses: 'सभी कक्षाएं',
+    filterAllDivisions: 'सभी विभाग',
+    filterAllResults: 'सभी परिणाम',
+    classBulkPdfTitle: 'कक्षा एवं विभाग अनुसार 1-क्लिक बल्क PDF डाउनलोड',
+    classBulkPdfSubtitle: 'किसी भी कक्षा और विभाग के सभी छात्रों के अंकपत्र एक ही A4 PDF में एक साथ डाउनलोड करें।',
+    classBulkPdfEmpty: 'एक क्लिक में कक्षा और विभागवार सभी अंकपत्र PDF डाउनलोड करने के लिए पहले अंकपत्र अपलोड करें।',
+    downloadClassPdfBtn: 'सभी PDF डाउनलोड करें',
+    downloadFilteredPdfBtn: 'चयनित PDF डाउनलोड करें',
+    generatingBulkPdfBtn: 'PDF बन रहा है...',
+    actionsCol: 'कार्य',
+    viewAction: 'देखें',
+    editAction: 'संपादित करें',
+    deleteAction: 'हटाएं',
+    noMatchingRecords: 'खोज मानदंड से मेल खाने वाला कोई अंकपत्र नहीं मिला।',
+    createModalTitle: 'नया छात्र अंकपत्र अपलोड करें',
+    editModalTitle: 'छात्र अंकपत्र संपादित करें',
+    saveMarksheetBtn: 'सहेजें और प्रकाशित करें',
+    savingBtn: 'सहेजा जा रहा है...',
+    cancelBtn: 'रद्द करें',
+    addSubjectBtn: 'विषय जोड़ें',
+    loadClassPresetBtn: 'मानक विषय भरें',
+    confirmDeleteTitle: 'अंकपत्र हटाएं',
+    confirmDeleteDesc:
+      'क्या आप वाकई इस अंकपत्र को स्थायी रूप से हटाना चाहते हैं? हटाने के बाद छात्र इसे पोर्टल पर नहीं देख सकेंगे।',
+    confirmDeleteBtn: 'अंकपत्र हटाएं',
+    clearAllBtn: 'सभी हटाएं',
+    confirmClearAllTitle: 'सभी अंकपत्र हटाएं',
+    confirmClearAllDesc:
+      'क्या आप वाकई पोर्टल से सभी अंकपत्र स्थायी रूप से हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।',
+    confirmClearAllBtn: 'हाँ, सभी हटाएं',
+    manageAdminsBtn: 'अधिकृत एडमिन',
+    tryDifferentAccountBtn: 'दूसरे खाते से लॉगिन करें',
+    adminRecordsTab: 'परीक्षा अभिलेख',
+    vaultNavBtn: 'डेटा वॉल्ट',
+    vaultEyebrow: '1-वर्षीय ऑटो-एक्सपायरी एन्क्रिप्टेड आर्काइव · कक्षा 1 – 10',
+    vaultTitle: 'स्कूल डेटा वॉल्ट (School Data Vault)',
+    vaultSubtitle:
+      'सभी छात्र अंकपत्रों, शैक्षणिक वर्षों और कक्षा रिकॉर्ड का सुरक्षित क्लाउड बैकअप — 1 वर्ष तक सुरक्षित और 1 वर्ष बाद स्वतः डिलीट होने की व्यवस्था।',
+    vaultRefreshBtn: 'वॉल्ट रीफ़्रेश करें',
+    vaultCreateBackupBtn: 'अभी वॉल्ट बैकअप बनाएं',
+    vaultCreatingBtn: 'एन्क्रिप्ट व सेव हो रहा है...',
+    vaultFailureAlertTitle: 'बैकअप / वॉल्ट चेतावनी',
+    vaultBackupFailedPrefix: 'बैकअप विफल रहा',
+    vaultNoLiveRecordsError: 'बैकअप के लिए अभी कोई लाइव अंकपत्र रिकॉर्ड उपलब्ध नहीं है।',
+    vaultBackupCreatedSuccess: 'एन्क्रिप्टेड स्कूल डेटा वॉल्ट बैकअप सफलतापूर्वक सहेजा गया',
+    vaultDownloadSuccess: 'सत्यापित बैकअप फ़ाइल डाउनलोड हो गई',
+    vaultDownloadFailed: 'बैकअप डाउनलोड विफल रहा',
+    vaultRestoreSuccess: 'बैकअप सफलतापूर्वक रीस्टोर किया गया',
+    vaultRestoreFailed: 'बैकअप रीस्टोर विफल रहा',
+    vaultNoteLabel: 'बैकअप टिप्पणी (वैकल्पिक)',
+    vaultNotePlaceholder: 'उदा. वार्षिक परीक्षा कक्षा 1–10 आर्काइव 2025-26',
+    vaultAutoBatchInfo: 'दैनिक ऑटो-बैकअप और ≥{count} CSV अपलोड पर स्वचालित बैकअप',
+    vaultLiveCountLabel: 'लाइव पोर्टल अंकपत्र',
+    vaultKpiArchivedStudents: 'आर्काइव किए गए छात्र',
+    vaultKpiBackupFiles: 'कुल बैकअप फ़ाइलें',
+    vaultImmutableRulesTag: '1 वर्ष लॉक · 1 वर्ष बाद स्वतः डिलीट',
+    vaultKpiLastBackup: 'अंतिम बैकअप तिथि',
+    vaultNoBackupYet: 'अभी कोई बैकअप नहीं बना है',
+    vaultKpiNextBackup: 'अगला निर्धारित बैकअप',
+    vaultDueOnNextAdminCheck: 'सक्रिय एडमिन सत्र पर देय',
+    vaultDailyCadenceSub: 'स्वचालित 24-घंटे की जांच + बैच ट्रिगर',
+    vaultLatestSnapshotSub: 'नवीनतम सत्यापित आर्काइव से',
+    vaultSecEncTitle: 'AES-256-GCM + SHA-256 सत्यापित',
+    vaultSecEncDesc:
+      'प्रत्येक बैकअप डेटा को सहेजने से पहले AES-256-GCM से एन्क्रिप्ट किया जाता है और डाउनलोड या रीस्टोर पर SHA-256 से सत्यापित किया जाता है।',
+    vaultSecImmutTitle: '1-वर्षीय ऑटो-एक्सपायरी और ऑडिट लॉग',
+    vaultSecImmutDesc:
+      'बैकअप बनने के बाद डेटा बदला नहीं जा सकता, 1 वर्ष बाद स्वतः डिलीट हो जाता है और एडमिन द्वारा किसी बैकअप को हटाने का विवरण ऑडिट लॉग में दर्ज होता है।',
+    vaultSecGcsTitle: 'Firestore TTL नीति सूचना',
+    vaultSecGcsDesc:
+      'हर बैकअप में expiresAt (+1 वर्ष) समय दर्ज होता है। एडमिन डैशबोर्ड खुलने पर पुराने बैकअप स्वतः डिलीट होते हैं; वेबसाइट बंद रहने पर भी डिलीट के लिए Firebase Console में expiresAt पर TTL चालू करें।',
+    vaultYearBreakdownTitle: 'शैक्षणिक वर्षवार रिकॉर्ड',
+    vaultClassBreakdownTitle: 'कक्षावार आर्काइव रिकॉर्ड (कक्षा 1 से 10)',
+    vaultNoArchiveDataYet: 'अभी कोई आर्काइव बैकअप उपलब्ध नहीं है।',
+    vaultArchiveHistoryTab: 'आर्काइव इतिहास',
+    vaultAuditLogTab: 'सुरक्षा ऑडिट लॉग',
+    vaultNoAuditLogsYet: 'अभी कोई वॉल्ट ऑडिट लॉग दर्ज नहीं है।',
+    vaultRestoreBtn: 'रीस्टोर करें',
+    vaultMarksheetPdfBtn: 'अंकपत्र PDF',
+    vaultDeleteBtn: 'हटाएं',
+    vaultDeleteConfirmTitle: 'बैकअप फ़ाइल हटाएं',
+    vaultDeleteConfirmDesc:
+      'क्या आप वाकई इस बैकअप को हटाना चाहते हैं? इससे लाइव छात्र अंकपत्रों पर कोई असर नहीं पड़ेगा और यह क्रिया ऑडिट लॉग में दर्ज होगी।',
+    vaultDeletingBtn: 'हटाया जा रहा है...',
+    vaultDeleteSuccess: 'बैकअप फ़ाइल स्कूल डेटा वॉल्ट से हटा दी गई',
+    vaultDeleteFailed: 'बैकअप हटाने में त्रुटि हुई',
+    vaultFinderTitle: 'बैकअप में छात्र खोजें (GR नं., जन्म तिथि एवं कक्षावार)',
+    vaultFinderSubtitle:
+      'किसी भी छात्र का बैकअप निकालने के लिए उसका GR नंबर और जन्म तिथि दर्ज करें, या कक्षा 1 से 10 चुनकर कक्षावार बैकअप रिकॉर्ड देखें।',
+    vaultFinderGrLabel: 'GR नंबर',
+    vaultFinderDobLabel: 'जन्म तिथि',
+    vaultFinderClassLabel: 'कक्षा (1 से 10)',
+    vaultFinderAllClasses: 'सभी कक्षाएं',
+    vaultFinderSearchBtn: 'बैकअप में खोजें',
+    vaultFinderSearchingBtn: 'डिक्रिप्ट व खोज जारी है...',
+    vaultFinderClearBtn: 'साफ़ करें',
+    vaultFinderEmptyPrompt:
+      'छात्र का GR नंबर और जन्म तिथि दर्ज करें (या कक्षा 1–10 चुनें) और "बैकअप में खोजें" पर क्लिक करें।',
+    vaultFinderNoMatch: 'आपके GR नंबर / जन्म तिथि / कक्षा से मेल खाने वाला कोई बैकअप रिकॉर्ड नहीं मिला।',
+    vaultFinderRestoreOneBtn: 'छात्र रीस्टोर करें',
+    vaultFinderRestoreOneSuccess: 'छात्र का अंकपत्र लाइव रिकॉर्ड में वापस आ गया',
+    vaultFinderClassClickHint: 'कक्षावार बैकअप देखने के लिए किसी भी कक्षा पर क्लिक करें:',
+    vaultRestoreConfirmTitle: 'बैकअप रीस्टोर की पुष्टि करें',
+    vaultRestoreWarningText:
+      'पुराना बैकअप रीस्टोर करने से पहले उसकी AES-256-GCM अखंडता जांची जाएगी। इस बैकअप से बाहर के अन्य लाइव छात्र रिकॉर्ड कभी भी डिलीट नहीं होंगे।',
+    vaultRestoreModeMissingTitle: 'केवल छूटे हुए रिकॉर्ड रीस्टोर करें (सबसे सुरक्षित)',
+    vaultRestoreModeMissingDesc:
+      'बैकअप से केवल वे रिकॉर्ड जोड़ता है जो लाइव पोर्टल से हट गए हैं; मौजूदा रिकॉर्ड अपरिवर्तित रहते हैं।',
+    vaultRestoreModeUpsertTitle: 'छूटे हुए जोड़ें + मेल खाने वाले रिकॉर्ड अपडेट करें',
+    vaultRestoreModeUpsertDesc:
+      'बैकअप से मेल खाने वाले अंकपत्रों को अपडेट करता है और अन्य सभी लाइव रिकॉर्ड सुरक्षित रखता है।',
+    vaultConfirmRestoreBtn: 'पुष्टि करें और रीस्टोर करें',
+    vaultRestoringBtn: 'डिक्रिप्ट और रीस्टोर जारी है...',
+    footerCopyright: 'शांति शिक्षण प्रचार मंडल · शांति हिंदी / मराठी माध्यम एवं उच्च विद्यालय',
+    footerRights: 'स्थापित 1970 · आधिकारिक ऑनलाइन अंकपत्र पोर्टल',
+  },
+};
+
+export const GRADING_SCALE_ROWS: Array<{
+  grade: string;
+  range: string;
+  en: string;
+  hi: string;
+}> = [
+  { grade: 'A1', range: '91% – 100%', en: 'Outstanding Distinction', hi: 'सर्वोत्कृष्ट विशेष योग्यता' },
+  { grade: 'A2', range: '81% – 90.99%', en: 'Excellent', hi: 'अति उत्तम' },
+  { grade: 'B1', range: '71% – 80.99%', en: 'Very Good', hi: 'बहुत अच्छा' },
+  { grade: 'B2', range: '61% – 70.99%', en: 'Good', hi: 'अच्छा' },
+  { grade: 'C1', range: '51% – 60.99%', en: 'Above Average', hi: 'औसत से बेहतर' },
+  { grade: 'C2', range: '41% – 50.99%', en: 'Average', hi: 'सामान्य' },
+  { grade: 'D', range: '35% – 40.99%', en: 'Pass Grade', hi: 'उत्तीर्ण श्रेणी' },
+  { grade: 'E', range: 'Below 35%', en: 'Needs Improvement (Fail)', hi: 'सुधार आवश्यक (अनुत्तीर्ण)' },
+];

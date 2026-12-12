@@ -1,0 +1,601 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized school administrator profile stored in Firestore for role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "principal"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Marksheet": {
+      "title": "Marksheet",
+      "description": "Official student examination marksheet record managed exclusively by authorized school administrators.",
+      "type": "object",
+      "properties": {
+        "grNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-/]+$"
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-/]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentNameHi": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "division": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2,4}$"
+        },
+        "examName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "examNameHi": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "medium": {
+          "type": "string",
+          "enum": ["Hindi", "Marathi", "English"]
+        },
+        "lookupHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "subjects": {
+          "type": "array",
+          "description": "List of subject scores (1 to 15 subjects)."
+        },
+        "totalMaxMarks": {
+          "type": "number"
+        },
+        "totalObtainedMarks": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "overallGrade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "result": {
+          "type": "string",
+          "enum": ["PASS", "FAIL"]
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "grNumber",
+        "rollNumber",
+        "studentName",
+        "studentNameHi",
+        "dateOfBirth",
+        "className",
+        "division",
+        "academicYear",
+        "examName",
+        "examNameHi",
+        "medium",
+        "lookupHash",
+        "subjects",
+        "totalMaxMarks",
+        "totalObtainedMarks",
+        "percentage",
+        "overallGrade",
+        "result",
+        "remarks",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicMarksheetBundle": {
+      "title": "PublicMarksheetBundle",
+      "description": "Hash-keyed student verification bundle accessible via exact SHA-256(GR_NUMBER::DOB) lookup only; listing is strictly forbidden to non-admins.",
+      "type": "object",
+      "properties": {
+        "grNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-/]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentNameHi": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-/]+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "division": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2,4}$"
+        },
+        "medium": {
+          "type": "string",
+          "enum": ["Hindi", "Marathi", "English"]
+        },
+        "exams": {
+          "type": "array",
+          "description": "Up to 10 verified exam marksheets belonging solely to this student."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "grNumber",
+        "studentName",
+        "studentNameHi",
+        "dateOfBirth",
+        "rollNumber",
+        "className",
+        "division",
+        "academicYear",
+        "medium",
+        "exams",
+        "updatedAt"
+      ]
+    },
+    "VaultSetting": {
+      "title": "VaultSetting",
+      "description": "Immutable school vault key seed and retention encryption metadata readable only by verified administrators.",
+      "type": "object",
+      "properties": {
+        "settingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "vaultKeySeedB64": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 128
+        },
+        "algorithm": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "retentionYears": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "settingId",
+        "vaultKeySeedB64",
+        "algorithm",
+        "retentionYears",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "VaultBackup": {
+      "title": "VaultBackup",
+      "description": "AES-256-GCM encrypted school marksheet backup snapshot with 1-year auto-expiry retention and SHA-256 integrity digest.",
+      "type": "object",
+      "properties": {
+        "backupId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["MANUAL", "AUTO_DAILY", "AUTO_BATCH"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["VERIFIED", "FAILED"]
+        },
+        "encryptionAlgorithm": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48
+        },
+        "ivB64": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 64
+        },
+        "checksumSha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "encryptedPayloadB64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900000
+        },
+        "totalStudents": {
+          "type": "number"
+        },
+        "totalMarksheets": {
+          "type": "number"
+        },
+        "academicYears": {
+          "type": "array",
+          "description": "Distinct academic years covered in this backup."
+        },
+        "classCounts": {
+          "type": "object",
+          "description": "Map of class name (Std. 1 - Std. 10) to archived marksheet count."
+        },
+        "yearCounts": {
+          "type": "object",
+          "description": "Map of academic year to archived marksheet count."
+        },
+        "retentionYears": {
+          "type": "number"
+        },
+        "retentionUntilIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "storageTarget": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "storageRetentionLockVerified": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "backupId",
+        "triggerType",
+        "status",
+        "encryptionAlgorithm",
+        "ivB64",
+        "checksumSha256",
+        "encryptedPayloadB64",
+        "totalStudents",
+        "totalMarksheets",
+        "academicYears",
+        "classCounts",
+        "yearCounts",
+        "retentionYears",
+        "retentionUntilIso",
+        "storageTarget",
+        "storageRetentionLockVerified",
+        "notes",
+        "createdBy",
+        "createdByEmail",
+        "createdAtIso",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "VaultSchedule": {
+      "title": "VaultSchedule",
+      "description": "Automatic daily and batch backup schedule state and last run status.",
+      "type": "object",
+      "properties": {
+        "scheduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "frequencyHours": {
+          "type": "number"
+        },
+        "batchThreshold": {
+          "type": "number"
+        },
+        "lastBackupId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastSuccessfulBackupAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastAutoAttemptAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "nextScheduledBackupAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastStatus": {
+          "type": "string",
+          "enum": ["IDLE", "SUCCESS", "FAILED"]
+        },
+        "lastTriggerType": {
+          "type": "string",
+          "enum": ["NONE", "MANUAL", "AUTO_DAILY", "AUTO_BATCH"]
+        },
+        "lastErrorMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "scheduleId",
+        "frequencyHours",
+        "batchThreshold",
+        "lastBackupId",
+        "lastSuccessfulBackupAtIso",
+        "lastAutoAttemptAtIso",
+        "nextScheduledBackupAtIso",
+        "lastStatus",
+        "lastTriggerType",
+        "lastErrorMessage",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "VaultAuditLog": {
+      "title": "VaultAuditLog",
+      "description": "Append-only immutable audit log of backup, download, failure, and restore operations.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "VAULT_INITIALIZED",
+            "BACKUP_CREATED",
+            "AUTO_DAILY_BACKUP",
+            "AUTO_BATCH_BACKUP",
+            "BACKUP_FAILED",
+            "BACKUP_DELETED",
+            "BACKUP_EXPIRED_PURGED",
+            "DOWNLOAD_PDF",
+            "DOWNLOAD_JSON",
+            "DOWNLOAD_CSV",
+            "RESTORE_EXECUTED",
+            "RESTORE_FAILED"
+          ]
+        },
+        "backupId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "logId",
+        "action",
+        "backupId",
+        "actorUid",
+        "actorEmail",
+        "details",
+        "createdAtIso",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized school administrator records."
+    },
+    "/marksheets/{marksheetId}": {
+      "schema": {
+        "$ref": "#/entities/Marksheet"
+      },
+      "description": "Master administrative collection of all student marksheets."
+    },
+    "/public_marksheets/{lookupHash}": {
+      "schema": {
+        "$ref": "#/entities/PublicMarksheetBundle"
+      },
+      "description": "Verification-gated student marksheet bundle keyed by SHA-256(GR::DOB)."
+    },
+    "/vault_settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/VaultSetting"
+      },
+      "description": "Immutable school vault key-derivation seed accessible only to verified school administrators."
+    },
+    "/vault_backups/{backupId}": {
+      "schema": {
+        "$ref": "#/entities/VaultBackup"
+      },
+      "description": "Immutable 5-year target encrypted school marksheet archives (updates and deletes forbidden)."
+    },
+    "/vault_schedule/{scheduleId}": {
+      "schema": {
+        "$ref": "#/entities/VaultSchedule"
+      },
+      "description": "Daily and batch-triggered automatic backup schedule status."
+    },
+    "/vault_audit_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/VaultAuditLog"
+      },
+      "description": "Append-only immutable audit log of vault backup, download, and restore actions."
+    }
+  }
+}

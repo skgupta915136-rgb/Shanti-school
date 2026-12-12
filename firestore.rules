@@ -1,0 +1,396 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLookupHash(hash) {
+      return hash is string && hash.size() == 64 && hash.matches('^[a-f0-9]{64}$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 's.k.gupta915136@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role in ['admin', 'principal'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSubjectMap(subj) {
+      return subj is map &&
+        subj.keys().hasAll(['subjectCode', 'subjectName', 'subjectNameHi', 'maxMarks', 'passingMarks', 'obtainedMarks', 'grade', 'status']) &&
+        subj.keys().hasOnly(['subjectCode', 'subjectName', 'subjectNameHi', 'maxMarks', 'passingMarks', 'obtainedMarks', 'grade', 'status']) &&
+        subj.subjectCode is string && subj.subjectCode.size() >= 1 && subj.subjectCode.size() <= 20 &&
+        subj.subjectName is string && subj.subjectName.size() >= 1 && subj.subjectName.size() <= 80 &&
+        subj.subjectNameHi is string && subj.subjectNameHi.size() <= 80 &&
+        subj.maxMarks is number && subj.maxMarks >= 1 && subj.maxMarks <= 200 &&
+        subj.passingMarks is number && subj.passingMarks >= 0 && subj.passingMarks <= subj.maxMarks &&
+        subj.obtainedMarks is number && subj.obtainedMarks >= 0 && subj.obtainedMarks <= subj.maxMarks &&
+        subj.grade is string && subj.grade.size() >= 1 && subj.grade.size() <= 8 &&
+        subj.status in ['PASS', 'FAIL'];
+    }
+
+    function isValidMarksheet(data) {
+      return data.keys().hasAll([
+          'grNumber', 'rollNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'className', 'division', 'academicYear', 'examName', 'examNameHi',
+          'medium', 'lookupHash', 'subjects', 'totalMaxMarks', 'totalObtainedMarks',
+          'percentage', 'overallGrade', 'result', 'remarks', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'grNumber', 'rollNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'className', 'division', 'academicYear', 'examName', 'examNameHi',
+          'medium', 'lookupHash', 'subjects', 'totalMaxMarks', 'totalObtainedMarks',
+          'percentage', 'overallGrade', 'result', 'remarks', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.grNumber is string && data.grNumber.size() >= 2 && data.grNumber.size() <= 32 && data.grNumber.matches('^[A-Z0-9\\-/]+$') &&
+        data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 20 && data.rollNumber.matches('^[A-Z0-9\\-/]+$') &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120 &&
+        data.studentNameHi is string && data.studentNameHi.size() <= 120 &&
+        data.dateOfBirth is string && data.dateOfBirth.size() == 10 && data.dateOfBirth.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.className is string && data.className.size() >= 1 && data.className.size() <= 32 &&
+        data.division is string && data.division.size() >= 1 && data.division.size() <= 10 &&
+        data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 16 && data.academicYear.matches('^\\d{4}-\\d{2,4}$') &&
+        data.examName is string && data.examName.size() >= 2 && data.examName.size() <= 80 &&
+        data.examNameHi is string && data.examNameHi.size() <= 80 &&
+        data.medium in ['Hindi', 'Marathi', 'English'] &&
+        isValidLookupHash(data.lookupHash) &&
+        data.subjects is list && data.subjects.size() >= 1 && data.subjects.size() <= 15 &&
+        isValidSubjectMap(data.subjects[0]) &&
+        data.totalMaxMarks is number && data.totalMaxMarks >= 1 && data.totalMaxMarks <= 3000 &&
+        data.totalObtainedMarks is number && data.totalObtainedMarks >= 0 && data.totalObtainedMarks <= data.totalMaxMarks &&
+        data.percentage is number && data.percentage >= 0 && data.percentage <= 100 &&
+        data.overallGrade is string && data.overallGrade.size() >= 1 && data.overallGrade.size() <= 8 &&
+        data.result in ['PASS', 'FAIL'] &&
+        data.remarks is string && data.remarks.size() <= 240 &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicExamItem(item) {
+      return item is map &&
+        item.keys().hasAll([
+          'marksheetId', 'examName', 'examNameHi', 'academicYear',
+          'className', 'division', 'rollNumber', 'subjects',
+          'totalMaxMarks', 'totalObtainedMarks', 'percentage',
+          'overallGrade', 'result', 'remarks', 'updatedAt'
+        ]) &&
+        item.keys().hasOnly([
+          'marksheetId', 'examName', 'examNameHi', 'academicYear',
+          'className', 'division', 'rollNumber', 'subjects',
+          'totalMaxMarks', 'totalObtainedMarks', 'percentage',
+          'overallGrade', 'result', 'remarks', 'updatedAt'
+        ]) &&
+        isValidId(item.marksheetId) &&
+        item.examName is string && item.examName.size() >= 2 && item.examName.size() <= 80 &&
+        item.examNameHi is string && item.examNameHi.size() <= 80 &&
+        item.academicYear is string && item.academicYear.size() >= 4 && item.academicYear.size() <= 16 &&
+        item.className is string && item.className.size() >= 1 && item.className.size() <= 32 &&
+        item.division is string && item.division.size() >= 1 && item.division.size() <= 10 &&
+        item.rollNumber is string && item.rollNumber.size() >= 1 && item.rollNumber.size() <= 20 &&
+        item.subjects is list && item.subjects.size() >= 1 && item.subjects.size() <= 15 &&
+        isValidSubjectMap(item.subjects[0]) &&
+        item.totalMaxMarks is number && item.totalMaxMarks >= 1 && item.totalMaxMarks <= 3000 &&
+        item.totalObtainedMarks is number && item.totalObtainedMarks >= 0 && item.totalObtainedMarks <= item.totalMaxMarks &&
+        item.percentage is number && item.percentage >= 0 && item.percentage <= 100 &&
+        item.overallGrade is string && item.overallGrade.size() >= 1 && item.overallGrade.size() <= 8 &&
+        item.result in ['PASS', 'FAIL'] &&
+        item.remarks is string && item.remarks.size() <= 240 &&
+        item.updatedAt is string && item.updatedAt.size() <= 40;
+    }
+
+    function isValidPublicBundle(data) {
+      return data.keys().hasAll([
+          'grNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'rollNumber', 'className', 'division', 'academicYear',
+          'medium', 'exams', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'grNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'rollNumber', 'className', 'division', 'academicYear',
+          'medium', 'exams', 'updatedAt'
+        ]) &&
+        data.grNumber is string && data.grNumber.size() >= 2 && data.grNumber.size() <= 32 && data.grNumber.matches('^[A-Z0-9\\-/]+$') &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120 &&
+        data.studentNameHi is string && data.studentNameHi.size() <= 120 &&
+        data.dateOfBirth is string && data.dateOfBirth.size() == 10 && data.dateOfBirth.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 20 &&
+        data.className is string && data.className.size() >= 1 && data.className.size() <= 32 &&
+        data.division is string && data.division.size() >= 1 && data.division.size() <= 10 &&
+        data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 16 &&
+        data.medium in ['Hindi', 'Marathi', 'English'] &&
+        data.exams is list && data.exams.size() >= 1 && data.exams.size() <= 10 &&
+        isValidPublicExamItem(data.exams[0]) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVaultSetting(data) {
+      return data.keys().hasAll(['settingId', 'vaultKeySeedB64', 'algorithm', 'retentionYears', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly(['settingId', 'vaultKeySeedB64', 'algorithm', 'retentionYears', 'createdBy', 'createdAt']) &&
+        isValidId(data.settingId) &&
+        data.vaultKeySeedB64 is string && data.vaultKeySeedB64.size() >= 32 && data.vaultKeySeedB64.size() <= 128 &&
+        data.algorithm is string && data.algorithm.size() >= 4 && data.algorithm.size() <= 64 &&
+        data.retentionYears is number && data.retentionYears >= 1 && data.retentionYears <= 25 &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidVaultBackup(data) {
+      return data.keys().hasAll([
+          'backupId', 'triggerType', 'status', 'encryptionAlgorithm', 'ivB64',
+          'checksumSha256', 'encryptedPayloadB64', 'totalStudents', 'totalMarksheets',
+          'academicYears', 'classCounts', 'yearCounts', 'retentionYears',
+          'retentionUntilIso', 'storageTarget', 'storageRetentionLockVerified',
+          'notes', 'createdBy', 'createdByEmail', 'createdAtIso', 'createdAt', 'expiresAt'
+        ]) &&
+        data.keys().hasOnly([
+          'backupId', 'triggerType', 'status', 'encryptionAlgorithm', 'ivB64',
+          'checksumSha256', 'encryptedPayloadB64', 'totalStudents', 'totalMarksheets',
+          'academicYears', 'classCounts', 'yearCounts', 'retentionYears',
+          'retentionUntilIso', 'storageTarget', 'storageRetentionLockVerified',
+          'notes', 'createdBy', 'createdByEmail', 'createdAtIso', 'createdAt', 'expiresAt'
+        ]) &&
+        isValidId(data.backupId) &&
+        data.triggerType in ['MANUAL', 'AUTO_DAILY', 'AUTO_BATCH'] &&
+        data.status in ['VERIFIED', 'FAILED'] &&
+        data.encryptionAlgorithm is string && data.encryptionAlgorithm.size() >= 4 && data.encryptionAlgorithm.size() <= 48 &&
+        data.ivB64 is string && data.ivB64.size() >= 12 && data.ivB64.size() <= 64 &&
+        isValidLookupHash(data.checksumSha256) &&
+        data.encryptedPayloadB64 is string && data.encryptedPayloadB64.size() >= 1 && data.encryptedPayloadB64.size() <= 900000 &&
+        data.totalStudents is number && data.totalStudents >= 0 && data.totalStudents <= 50000 &&
+        data.totalMarksheets is number && data.totalMarksheets >= 0 && data.totalMarksheets <= 50000 &&
+        data.academicYears is list && data.academicYears.size() <= 20 &&
+        (data.academicYears.size() == 0 || (data.academicYears[0] is string && data.academicYears[0].size() <= 16)) &&
+        data.classCounts is map && data.classCounts.keys().size() <= 15 &&
+        data.yearCounts is map && data.yearCounts.keys().size() <= 20 &&
+        data.retentionYears is number && data.retentionYears >= 1 && data.retentionYears <= 25 &&
+        data.retentionUntilIso is string && data.retentionUntilIso.size() >= 10 && data.retentionUntilIso.size() <= 40 &&
+        data.storageTarget is string && data.storageTarget.size() >= 1 && data.storageTarget.size() <= 64 &&
+        data.storageRetentionLockVerified is bool &&
+        data.notes is string && data.notes.size() <= 240 &&
+        isValidId(data.createdBy) &&
+        data.createdByEmail is string && data.createdByEmail.size() >= 3 && data.createdByEmail.size() <= 160 &&
+        data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.expiresAt is timestamp &&
+        data.expiresAt >= request.time + duration.value(364, 'd') &&
+        data.expiresAt <= request.time + duration.value(367, 'd');
+    }
+
+    function isValidVaultSchedule(data) {
+      return data.keys().hasAll([
+          'scheduleId', 'frequencyHours', 'batchThreshold', 'lastBackupId',
+          'lastSuccessfulBackupAtIso', 'lastAutoAttemptAtIso', 'nextScheduledBackupAtIso',
+          'lastStatus', 'lastTriggerType', 'lastErrorMessage', 'updatedBy', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'scheduleId', 'frequencyHours', 'batchThreshold', 'lastBackupId',
+          'lastSuccessfulBackupAtIso', 'lastAutoAttemptAtIso', 'nextScheduledBackupAtIso',
+          'lastStatus', 'lastTriggerType', 'lastErrorMessage', 'updatedBy', 'updatedAt'
+        ]) &&
+        isValidId(data.scheduleId) &&
+        data.frequencyHours is number && data.frequencyHours >= 1 && data.frequencyHours <= 168 &&
+        data.batchThreshold is number && data.batchThreshold >= 1 && data.batchThreshold <= 500 &&
+        data.lastBackupId is string && data.lastBackupId.size() <= 128 &&
+        data.lastSuccessfulBackupAtIso is string && data.lastSuccessfulBackupAtIso.size() <= 40 &&
+        data.lastAutoAttemptAtIso is string && data.lastAutoAttemptAtIso.size() <= 40 &&
+        data.nextScheduledBackupAtIso is string && data.nextScheduledBackupAtIso.size() <= 40 &&
+        data.lastStatus in ['IDLE', 'SUCCESS', 'FAILED'] &&
+        data.lastTriggerType in ['NONE', 'MANUAL', 'AUTO_DAILY', 'AUTO_BATCH'] &&
+        data.lastErrorMessage is string && data.lastErrorMessage.size() <= 300 &&
+        isValidId(data.updatedBy) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVaultAuditLog(data) {
+      return data.keys().hasAll([
+          'logId', 'action', 'backupId', 'actorUid', 'actorEmail',
+          'details', 'createdAtIso', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'logId', 'action', 'backupId', 'actorUid', 'actorEmail',
+          'details', 'createdAtIso', 'createdAt'
+        ]) &&
+        isValidId(data.logId) &&
+        data.action in [
+          'VAULT_INITIALIZED', 'BACKUP_CREATED', 'AUTO_DAILY_BACKUP',
+          'AUTO_BATCH_BACKUP', 'BACKUP_FAILED', 'BACKUP_DELETED', 'BACKUP_EXPIRED_PURGED',
+          'DOWNLOAD_PDF', 'DOWNLOAD_JSON', 'DOWNLOAD_CSV',
+          'RESTORE_EXECUTED', 'RESTORE_FAILED'
+        ] &&
+        data.backupId is string && data.backupId.size() <= 128 &&
+        isValidId(data.actorUid) &&
+        data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 160 &&
+        data.details is string && data.details.size() >= 1 && data.details.size() <= 400 &&
+        data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() && isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role']) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid != adminUid && isAdmin();
+    }
+
+    match /marksheets/{marksheetId} {
+      allow get: if isSignedIn() && isValidId(marksheetId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(marksheetId) &&
+        isValidMarksheet(incoming()) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(marksheetId) &&
+        isValidMarksheet(incoming()) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'grNumber', 'rollNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'className', 'division', 'academicYear', 'examName', 'examNameHi',
+          'medium', 'lookupHash', 'subjects', 'totalMaxMarks', 'totalObtainedMarks',
+          'percentage', 'overallGrade', 'result', 'remarks', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(marksheetId) && isAdmin();
+    }
+
+    match /public_marksheets/{lookupHash} {
+      allow get: if isValidLookupHash(lookupHash);
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidLookupHash(lookupHash) &&
+        isValidPublicBundle(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidLookupHash(lookupHash) &&
+        isValidPublicBundle(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'grNumber', 'studentName', 'studentNameHi', 'dateOfBirth',
+          'rollNumber', 'className', 'division', 'academicYear',
+          'medium', 'exams', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidLookupHash(lookupHash) && isAdmin();
+    }
+
+    match /vault_settings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId) && isAdmin();
+      allow list: if false;
+      allow create: if isVerifiedUser() && isValidId(settingId) &&
+        isValidVaultSetting(incoming()) &&
+        incoming().settingId == settingId &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /vault_backups/{backupId} {
+      allow get: if isSignedIn() && isValidId(backupId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(backupId) &&
+        isValidVaultBackup(incoming()) &&
+        incoming().backupId == backupId &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      // Immutable payload (update blocked); authorized verified admin can delete unwanted backups (audited)
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isAdmin();
+    }
+
+    match /vault_schedule/{scheduleId} {
+      allow get: if isSignedIn() && isValidId(scheduleId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(scheduleId) &&
+        isValidVaultSchedule(incoming()) &&
+        incoming().scheduleId == scheduleId &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() && isValidId(scheduleId) &&
+        isValidVaultSchedule(incoming()) &&
+        incoming().scheduleId == existing().scheduleId &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'frequencyHours', 'batchThreshold', 'lastBackupId',
+          'lastSuccessfulBackupAtIso', 'lastAutoAttemptAtIso', 'nextScheduledBackupAtIso',
+          'lastStatus', 'lastTriggerType', 'lastErrorMessage', 'updatedBy', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
+    }
+
+    match /vault_audit_logs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(logId) &&
+        isValidVaultAuditLog(incoming()) &&
+        incoming().logId == logId &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      // Append-only audit trail
+      allow update, delete: if false;
+    }
+  }
+}
