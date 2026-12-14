@@ -268,6 +268,171 @@ service cloud.firestore {
         data.createdAt is timestamp;
     }
 
+    function isValidAdmission(data) {
+      return data.keys().hasAll([
+          'admissionId', 'applicationNo', 'studentName', 'gender', 'dateOfBirth',
+          'className', 'medium', 'academicYear', 'previousSchool', 'previousClass',
+          'category', 'fatherName', 'motherName', 'parentPhone', 'alternatePhone',
+          'parentEmail', 'parentOccupation', 'address', 'city', 'pincode',
+          'statusHash', 'fatherAadhaarFileName', 'motherAadhaarFileName',
+          'studentAadhaarFileName', 'oldLcFileName',
+          'status', 'adminRemarks', 'reviewedBy', 'lcNumber', 'lcIssuedAtIso',
+          'parentNotifiedAtIso', 'parentNotificationText', 'submittedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'admissionId', 'applicationNo', 'studentName', 'gender', 'dateOfBirth',
+          'className', 'medium', 'academicYear', 'previousSchool', 'previousClass',
+          'category', 'fatherName', 'motherName', 'parentPhone', 'alternatePhone',
+          'parentEmail', 'parentOccupation', 'address', 'city', 'pincode',
+          'statusHash', 'fatherAadhaarFileName', 'motherAadhaarFileName',
+          'studentAadhaarFileName', 'oldLcFileName',
+          'status', 'adminRemarks', 'reviewedBy', 'lcNumber', 'lcIssuedAtIso',
+          'parentNotifiedAtIso', 'parentNotificationText', 'submittedAtIso',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.admissionId) &&
+        data.admissionId.size() >= 4 && data.admissionId.size() <= 64 &&
+        data.applicationNo is string && data.applicationNo.size() >= 8 && data.applicationNo.size() <= 32 && data.applicationNo.matches('^ADM-\\d{4}-[A-Z0-9]+$') &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120 &&
+        data.gender in ['Male', 'Female', 'Other'] &&
+        data.dateOfBirth is string && data.dateOfBirth.size() == 10 && data.dateOfBirth.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.className is string && data.className.size() >= 1 && data.className.size() <= 32 &&
+        data.medium in ['Hindi', 'Marathi', 'English'] &&
+        data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 16 && data.academicYear.matches('^\\d{4}-\\d{2,4}$') &&
+        data.previousSchool is string && data.previousSchool.size() <= 120 &&
+        data.previousClass is string && data.previousClass.size() <= 40 &&
+        data.category is string && data.category.size() <= 40 &&
+        data.fatherName is string && data.fatherName.size() >= 2 && data.fatherName.size() <= 120 &&
+        data.motherName is string && data.motherName.size() >= 2 && data.motherName.size() <= 120 &&
+        data.parentPhone is string && data.parentPhone.size() >= 10 && data.parentPhone.size() <= 16 && data.parentPhone.matches('^[0-9+\\-\\s]{10,16}$') &&
+        data.alternatePhone is string && data.alternatePhone.size() <= 16 &&
+        data.parentEmail is string && data.parentEmail.size() <= 160 &&
+        data.parentOccupation is string && data.parentOccupation.size() <= 80 &&
+        data.address is string && data.address.size() >= 6 && data.address.size() <= 300 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^\\d{6}$') &&
+        isValidLookupHash(data.statusHash) &&
+        data.fatherAadhaarFileName is string && data.fatherAadhaarFileName.size() >= 1 && data.fatherAadhaarFileName.size() <= 140 &&
+        data.motherAadhaarFileName is string && data.motherAadhaarFileName.size() >= 1 && data.motherAadhaarFileName.size() <= 140 &&
+        data.studentAadhaarFileName is string && data.studentAadhaarFileName.size() >= 1 && data.studentAadhaarFileName.size() <= 140 &&
+        data.oldLcFileName is string && data.oldLcFileName.size() <= 140 &&
+        (!(data.className in ['Std. 5', 'Std. 6', 'Std. 7', 'Std. 8', 'Std. 9', 'Std. 10']) || data.oldLcFileName.size() >= 1) &&
+        data.status in ['PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'] &&
+        data.adminRemarks is string && data.adminRemarks.size() <= 300 &&
+        data.reviewedBy is string && data.reviewedBy.size() <= 128 &&
+        data.lcNumber is string && data.lcNumber.size() <= 32 &&
+        data.lcIssuedAtIso is string && data.lcIssuedAtIso.size() <= 40 &&
+        data.parentNotifiedAtIso is string && data.parentNotifiedAtIso.size() <= 40 &&
+        data.parentNotificationText is string && data.parentNotificationText.size() <= 500 &&
+        data.submittedAtIso is string && data.submittedAtIso.size() >= 10 && data.submittedAtIso.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdmissionDocuments(data) {
+      return data.keys().hasAll([
+          'admissionId', 'applicationNo',
+          'fatherAadhaarFileName', 'fatherAadhaarDataUrl',
+          'motherAadhaarFileName', 'motherAadhaarDataUrl',
+          'studentAadhaarFileName', 'studentAadhaarDataUrl',
+          'oldLcFileName', 'oldLcDataUrl', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'admissionId', 'applicationNo',
+          'fatherAadhaarFileName', 'fatherAadhaarDataUrl',
+          'motherAadhaarFileName', 'motherAadhaarDataUrl',
+          'studentAadhaarFileName', 'studentAadhaarDataUrl',
+          'oldLcFileName', 'oldLcDataUrl', 'createdAt'
+        ]) &&
+        isValidId(data.admissionId) &&
+        data.admissionId.size() >= 4 && data.admissionId.size() <= 64 &&
+        data.applicationNo is string && data.applicationNo.size() >= 8 && data.applicationNo.size() <= 32 &&
+        data.fatherAadhaarFileName is string && data.fatherAadhaarFileName.size() >= 1 && data.fatherAadhaarFileName.size() <= 140 &&
+        data.fatherAadhaarDataUrl is string && data.fatherAadhaarDataUrl.size() >= 20 && data.fatherAadhaarDataUrl.size() <= 240000 &&
+        data.motherAadhaarFileName is string && data.motherAadhaarFileName.size() >= 1 && data.motherAadhaarFileName.size() <= 140 &&
+        data.motherAadhaarDataUrl is string && data.motherAadhaarDataUrl.size() >= 20 && data.motherAadhaarDataUrl.size() <= 240000 &&
+        data.studentAadhaarFileName is string && data.studentAadhaarFileName.size() >= 1 && data.studentAadhaarFileName.size() <= 140 &&
+        data.studentAadhaarDataUrl is string && data.studentAadhaarDataUrl.size() >= 20 && data.studentAadhaarDataUrl.size() <= 240000 &&
+        data.oldLcFileName is string && data.oldLcFileName.size() <= 140 &&
+        data.oldLcDataUrl is string && data.oldLcDataUrl.size() <= 240000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPublicAdmissionStatus(data) {
+      return data.keys().hasAll([
+          'admissionId', 'applicationNo', 'studentName', 'gender', 'dateOfBirth',
+          'className', 'medium', 'academicYear', 'category', 'previousSchool',
+          'previousClass', 'fatherName', 'motherName', 'parentPhone',
+          'address', 'city', 'pincode', 'status', 'adminRemarks',
+          'lcNumber', 'lcIssuedAtIso', 'parentNotifiedAtIso',
+          'parentNotificationText', 'submittedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'admissionId', 'applicationNo', 'studentName', 'gender', 'dateOfBirth',
+          'className', 'medium', 'academicYear', 'category', 'previousSchool',
+          'previousClass', 'fatherName', 'motherName', 'parentPhone',
+          'address', 'city', 'pincode', 'status', 'adminRemarks',
+          'lcNumber', 'lcIssuedAtIso', 'parentNotifiedAtIso',
+          'parentNotificationText', 'submittedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.admissionId) &&
+        data.applicationNo is string && data.applicationNo.size() >= 8 && data.applicationNo.size() <= 32 &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120 &&
+        data.gender in ['Male', 'Female', 'Other'] &&
+        data.dateOfBirth is string && data.dateOfBirth.size() == 10 && data.dateOfBirth.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.className is string && data.className.size() >= 1 && data.className.size() <= 32 &&
+        data.medium in ['Hindi', 'Marathi', 'English'] &&
+        data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 16 &&
+        data.category is string && data.category.size() <= 40 &&
+        data.previousSchool is string && data.previousSchool.size() <= 120 &&
+        data.previousClass is string && data.previousClass.size() <= 40 &&
+        data.fatherName is string && data.fatherName.size() >= 2 && data.fatherName.size() <= 120 &&
+        data.motherName is string && data.motherName.size() >= 2 && data.motherName.size() <= 120 &&
+        data.parentPhone is string && data.parentPhone.size() >= 10 && data.parentPhone.size() <= 16 &&
+        data.address is string && data.address.size() >= 6 && data.address.size() <= 300 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^\\d{6}$') &&
+        data.status in ['PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'] &&
+        data.adminRemarks is string && data.adminRemarks.size() <= 300 &&
+        data.lcNumber is string && data.lcNumber.size() <= 32 &&
+        data.lcIssuedAtIso is string && data.lcIssuedAtIso.size() <= 40 &&
+        data.parentNotifiedAtIso is string && data.parentNotifiedAtIso.size() <= 40 &&
+        data.parentNotificationText is string && data.parentNotificationText.size() <= 500 &&
+        data.submittedAtIso is string && data.submittedAtIso.size() >= 10 && data.submittedAtIso.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminNotification(data) {
+      return data.keys().hasAll([
+          'notificationId', 'type', 'admissionId', 'applicationNo', 'studentName',
+          'className', 'medium', 'fatherName', 'parentPhone', 'title',
+          'message', 'isRead', 'readBy', 'createdAtIso', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'notificationId', 'type', 'admissionId', 'applicationNo', 'studentName',
+          'className', 'medium', 'fatherName', 'parentPhone', 'title',
+          'message', 'isRead', 'readBy', 'createdAtIso', 'createdAt'
+        ]) &&
+        isValidId(data.notificationId) &&
+        data.notificationId.size() >= 4 && data.notificationId.size() <= 64 &&
+        data.type in ['NEW_ADMISSION'] &&
+        isValidId(data.admissionId) &&
+        data.admissionId.size() >= 4 && data.admissionId.size() <= 64 &&
+        data.applicationNo is string && data.applicationNo.size() >= 8 && data.applicationNo.size() <= 32 && data.applicationNo.matches('^ADM-\\d{4}-[A-Z0-9]+$') &&
+        data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 120 &&
+        data.className is string && data.className.size() >= 1 && data.className.size() <= 32 &&
+        data.medium in ['Hindi', 'Marathi', 'English'] &&
+        data.fatherName is string && data.fatherName.size() >= 2 && data.fatherName.size() <= 120 &&
+        data.parentPhone is string && data.parentPhone.size() >= 10 && data.parentPhone.size() <= 16 && data.parentPhone.matches('^[0-9+\\-\\s]{10,16}$') &&
+        data.title is string && data.title.size() >= 4 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 4 && data.message.size() <= 280 &&
+        data.isRead is bool &&
+        data.readBy is string && data.readBy.size() <= 128 &&
+        data.createdAtIso is string && data.createdAtIso.size() >= 10 && data.createdAtIso.size() <= 40 &&
+        data.createdAt is timestamp;
+    }
+
     // -------------------------------------------------------------------------
     // Collection Rules
     // -------------------------------------------------------------------------
@@ -391,6 +556,102 @@ service cloud.firestore {
         isAdmin();
       // Append-only audit trail
       allow update, delete: if false;
+    }
+
+    match /admissions/{admissionId} {
+      allow get: if isSignedIn() && isValidId(admissionId) && isAdmin();
+      allow list: if isAdmin();
+      // Public parents can submit a new PENDING admission atomically paired with documents, public status, and admin notification
+      allow create: if isValidId(admissionId) &&
+        isValidAdmission(incoming()) &&
+        incoming().admissionId == admissionId &&
+        incoming().status == 'PENDING' &&
+        incoming().adminRemarks == '' &&
+        incoming().reviewedBy == '' &&
+        incoming().lcNumber == '' &&
+        incoming().lcIssuedAtIso == '' &&
+        incoming().parentNotifiedAtIso == '' &&
+        incoming().parentNotificationText == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/admin_notifications/$(admissionId)) &&
+        existsAfter(/databases/$(database)/documents/admission_documents/$(admissionId)) &&
+        existsAfter(/databases/$(database)/documents/public_admission_status/$(incoming().statusHash));
+      allow update: if isVerifiedUser() && isValidId(admissionId) &&
+        isValidAdmission(incoming()) &&
+        incoming().admissionId == existing().admissionId &&
+        incoming().applicationNo == existing().applicationNo &&
+        incoming().statusHash == existing().statusHash &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminRemarks', 'reviewedBy', 'lcNumber', 'lcIssuedAtIso',
+          'parentNotifiedAtIso', 'parentNotificationText', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(admissionId) && isAdmin();
+    }
+
+    match /admission_documents/{admissionId} {
+      allow get: if isSignedIn() && isValidId(admissionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(admissionId) &&
+        isValidAdmissionDocuments(incoming()) &&
+        incoming().admissionId == admissionId &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/admissions/$(admissionId));
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(admissionId) && isAdmin();
+    }
+
+    match /public_admission_status/{statusHash} {
+      allow get: if isValidLookupHash(statusHash);
+      allow list: if isAdmin();
+      allow create: if isValidLookupHash(statusHash) &&
+        isValidPublicAdmissionStatus(incoming()) &&
+        incoming().status == 'PENDING' &&
+        incoming().adminRemarks == '' &&
+        incoming().lcNumber == '' &&
+        incoming().lcIssuedAtIso == '' &&
+        incoming().parentNotifiedAtIso == '' &&
+        incoming().parentNotificationText == '' &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/admissions/$(incoming().admissionId));
+      allow update: if isVerifiedUser() && isValidLookupHash(statusHash) &&
+        isValidPublicAdmissionStatus(incoming()) &&
+        incoming().admissionId == existing().admissionId &&
+        incoming().applicationNo == existing().applicationNo &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminRemarks', 'lcNumber', 'lcIssuedAtIso',
+          'parentNotifiedAtIso', 'parentNotificationText', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidLookupHash(statusHash) && isAdmin();
+    }
+
+    match /admin_notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId) && isAdmin();
+      allow list: if isAdmin();
+      // Atomically created alongside /admissions/{admissionId}
+      allow create: if isValidId(notificationId) &&
+        isValidAdminNotification(incoming()) &&
+        incoming().notificationId == notificationId &&
+        incoming().admissionId == notificationId &&
+        incoming().isRead == false &&
+        incoming().readBy == '' &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/admissions/$(notificationId));
+      allow update: if isVerifiedUser() && isValidId(notificationId) &&
+        isValidAdminNotification(incoming()) &&
+        incoming().notificationId == existing().notificationId &&
+        incoming().admissionId == existing().admissionId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'isRead', 'readBy'
+        ]) &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(notificationId) && isAdmin();
     }
   }
 }

@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   Calendar,
   FileSearch,
   Hash,
   Loader2,
   Lock,
+  UserPlus,
 } from 'lucide-react';
 import type { Translations } from '../i18n/translations';
 import { fetchStudentMarksheetByCredentials } from '../services/marksheetService';
@@ -17,9 +19,10 @@ import { SchoolCrest } from './SchoolCrest';
 interface StudentPortalProps {
   t: Translations;
   lang: Language;
+  onOpenAdmission: () => void;
 }
 
-export function StudentPortal({ t, lang }: StudentPortalProps) {
+export function StudentPortal({ t, lang, onOpenAdmission }: StudentPortalProps) {
   const [grNumber, setGrNumber] = useState('');
   const [dob, setDob] = useState('');
   const [formErrors, setFormErrors] = useState<{ gr?: string; dob?: string }>({});
@@ -126,6 +129,28 @@ export function StudentPortal({ t, lang }: StudentPortalProps) {
               <div className="flex items-start gap-2.5 pt-2 text-xs sm:text-sm text-slate-300 max-w-2xl">
                 <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>{t.privacyNote}</span>
+              </div>
+
+              <div className="pt-2 max-w-xl">
+                <div className="rounded-xl border border-amber-400/35 bg-[#132E54] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <p className="text-sm font-bold text-amber-300">
+                      {t.admissionBannerTitle}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-snug">
+                      {t.admissionBannerDesc}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenAdmission}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0B1F3A] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    <span>{t.admissionOpenCta}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 

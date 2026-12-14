@@ -8,6 +8,7 @@ export interface Translations {
   motto: string;
   portalSubtitle: string;
   navStudentPortal: string;
+  navAdmission: string;
   navGradingScale: string;
   navAdminPortal: string;
   adminLoginBtn: string;
@@ -210,6 +211,104 @@ export interface Translations {
   vaultRestoreModeUpsertDesc: string;
   vaultConfirmRestoreBtn: string;
   vaultRestoringBtn: string;
+  // Online Admission Portal & Admin Notifications
+  admissionHeroEyebrow: string;
+  admissionHeroTitle: string;
+  admissionHeroSubtitle: string;
+  admissionOpenCta: string;
+  admissionBannerTitle: string;
+  admissionBannerDesc: string;
+  admissionSec1Title: string;
+  admissionSec2Title: string;
+  admissionSec3Title: string;
+  admissionStudentFullName: string;
+  admissionGender: string;
+  admissionGenderMale: string;
+  admissionGenderFemale: string;
+  admissionGenderOther: string;
+  admissionDob: string;
+  admissionClassApplying: string;
+  admissionMedium: string;
+  admissionAcademicYear: string;
+  admissionCategory: string;
+  admissionPrevSchool: string;
+  admissionPrevClass: string;
+  admissionFatherName: string;
+  admissionMotherName: string;
+  admissionParentPhone: string;
+  admissionAltPhone: string;
+  admissionParentEmail: string;
+  admissionParentOccupation: string;
+  admissionAddress: string;
+  admissionCity: string;
+  admissionPincode: string;
+  admissionDeclaration: string;
+  admissionDeclarationErr: string;
+  admissionSubmitBtn: string;
+  admissionSubmittingBtn: string;
+  admissionSubmitFailed: string;
+  admissionSuccessTitle: string;
+  admissionSuccessSubtitle: string;
+  admissionAppNoLabel: string;
+  admissionSubmittedAtLabel: string;
+  admissionDownloadReceiptBtn: string;
+  admissionSubmitAnotherBtn: string;
+  admissionModeNewTab: string;
+  admissionModeStatusTab: string;
+  admissionSec4Title: string;
+  admissionSec4Hint: string;
+  admissionFatherAadhaarLabel: string;
+  admissionMotherAadhaarLabel: string;
+  admissionStudentAadhaarLabel: string;
+  admissionOldLcLabel: string;
+  admissionOldLcMandatoryHint: string;
+  admissionOldLcOptionalHint: string;
+  admissionDocChooseBtn: string;
+  admissionDocChangeBtn: string;
+  admissionDocProcessing: string;
+  admissionDocUploadedLabel: string;
+  admissionStatusCardTitle: string;
+  admissionStatusCardHint: string;
+  admissionStatusAppNoPlaceholder: string;
+  admissionStatusCheckBtn: string;
+  admissionStatusCheckingBtn: string;
+  admissionStatusNotFound: string;
+  admissionStatusParentNotifTitle: string;
+  admissionAutoLcTitle: string;
+  admissionAutoLcNumberLabel: string;
+  admissionDownloadLcBtn: string;
+  adminAdmissionsTab: string;
+  adminNotifBellLabel: string;
+  adminNotifEmpty: string;
+  adminNotifMarkAllRead: string;
+  adminNotifNewBannerTitle: string;
+  adminNotifViewAppBtn: string;
+  adminAdmTitle: string;
+  adminAdmSubtitle: string;
+  adminAdmSearchPlaceholder: string;
+  adminAdmAllStatuses: string;
+  adminAdmTotalKpi: string;
+  adminAdmPendingKpi: string;
+  adminAdmReviewKpi: string;
+  adminAdmApprovedKpi: string;
+  adminAdmEmpty: string;
+  adminAdmViewDetailsBtn: string;
+  adminAdmDetailModalTitle: string;
+  adminAdmDocsTitle: string;
+  adminAdmLoadingDocs: string;
+  adminAdmDownloadDocBtn: string;
+  adminAdmApproveQuickBtn: string;
+  adminAdmParentAlertTitle: string;
+  adminAdmSendWhatsappBtn: string;
+  adminAdmSendSmsBtn: string;
+  adminAdmCopyMsgBtn: string;
+  adminAdmCopiedBtn: string;
+  adminAdmStatusLabel: string;
+  adminAdmRemarksLabel: string;
+  adminAdmRemarksPlaceholder: string;
+  adminAdmSaveReviewBtn: string;
+  adminAdmSavingReviewBtn: string;
+  adminAdmDeleteBtn: string;
   footerCopyright: string;
   footerRights: string;
 }
@@ -223,6 +322,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     motto: 'विद्या विनयेन शोभते',
     portalSubtitle: 'Official Online Examination Result & Marksheet Portal',
     navStudentPortal: 'Student Portal',
+    navAdmission: 'Online Admission',
     navGradingScale: 'Grading System',
     navAdminPortal: 'Admin Portal',
     adminLoginBtn: 'Admin Login',
@@ -440,6 +540,110 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       'Replaces matching marksheet IDs with the backup snapshot and preserves unrelated live records.',
     vaultConfirmRestoreBtn: 'Confirm & Restore Now',
     vaultRestoringBtn: 'Decrypting & Restoring...',
+    admissionHeroEyebrow: 'Online Admission Application · Std. 1 to Std. 10',
+    admissionHeroTitle: 'Apply Online for School Admission',
+    admissionHeroSubtitle:
+      'Parents can submit complete student, parent/guardian, and residential details online. Upon submission, the school administration office receives an instant live notification.',
+    admissionOpenCta: 'Apply for Admission',
+    admissionBannerTitle: 'New Academic Admissions Open',
+    admissionBannerDesc: 'Submit your child’s admission form online from home in 2 minutes.',
+    admissionSec1Title: '1. Student Particulars',
+    admissionSec2Title: '2. Parents / Guardian Contact Details',
+    admissionSec3Title: '3. Residential Address & Declaration',
+    admissionStudentFullName: 'Student Full Name',
+    admissionGender: 'Gender',
+    admissionGenderMale: 'Male',
+    admissionGenderFemale: 'Female',
+    admissionGenderOther: 'Other',
+    admissionDob: 'Date of Birth',
+    admissionClassApplying: 'Applying For Class',
+    admissionMedium: 'Preferred Medium',
+    admissionAcademicYear: 'Academic Year',
+    admissionCategory: 'Category',
+    admissionPrevSchool: 'Previous School Name (Optional)',
+    admissionPrevClass: 'Previous Class Passed (Optional)',
+    admissionFatherName: "Father's Full Name",
+    admissionMotherName: "Mother's Full Name",
+    admissionParentPhone: 'Parent Mobile Number',
+    admissionAltPhone: 'Alternate Mobile Number (Optional)',
+    admissionParentEmail: 'Parent Email Address (Optional)',
+    admissionParentOccupation: 'Parent Occupation (Optional)',
+    admissionAddress: 'Full Residential Address',
+    admissionCity: 'City / Village',
+    admissionPincode: 'PIN Code (6 Digits)',
+    admissionDeclaration:
+      'I hereby declare that all student, parent, and address details filled above are true and accurate to the best of my knowledge.',
+    admissionDeclarationErr: 'Please check the parent declaration box before submitting.',
+    admissionSubmitBtn: 'Submit Admission Application',
+    admissionSubmittingBtn: 'Submitting & Notifying School Admin...',
+    admissionSubmitFailed: 'Unable to submit admission application. Please try again.',
+    admissionSuccessTitle: 'Admission Application Submitted Successfully',
+    admissionSuccessSubtitle:
+      'Your child’s admission form has been recorded and an instant live alert has been sent to the School Administrator.',
+    admissionAppNoLabel: 'Application Number',
+    admissionSubmittedAtLabel: 'Submitted On',
+    admissionDownloadReceiptBtn: 'Download Admission Receipt PDF',
+    admissionSubmitAnotherBtn: 'Submit Another Application',
+    admissionModeNewTab: 'New Admission Form',
+    admissionModeStatusTab: 'Check Admission Status',
+    admissionSec4Title: '4. Compulsory Aadhaar & School Leaving Documents',
+    admissionSec4Hint:
+      "Upload clear JPG, PNG, WEBP image or PDF copies. Father's, Mother's, and Student's Aadhaar Cards are compulsory for all classes. Previous School Leaving Certificate (Old LC) is compulsory for Std. 5 to Std. 10.",
+    admissionFatherAadhaarLabel: "Father's Aadhaar Card",
+    admissionMotherAadhaarLabel: "Mother's Aadhaar Card",
+    admissionStudentAadhaarLabel: "Student's Aadhaar Card",
+    admissionOldLcLabel: 'Previous School Leaving Certificate (Old LC)',
+    admissionOldLcMandatoryHint: 'Compulsory for Std. 5 to Std. 10 admissions',
+    admissionOldLcOptionalHint: 'Optional for Std. 1 to Std. 4 (Recommended if applicable)',
+    admissionDocChooseBtn: 'Upload File (Image / PDF)',
+    admissionDocChangeBtn: 'Replace File',
+    admissionDocProcessing: 'Optimizing document...',
+    admissionDocUploadedLabel: 'Uploaded',
+    admissionStatusCardTitle: 'Check Admission Approval Status & Notification',
+    admissionStatusCardHint:
+      'Enter your Application Number and Student Date of Birth to check admission approval status, school remarks, and registered mobile notification details.',
+    admissionStatusAppNoPlaceholder: 'e.g. ADM-2026-XXXXXX',
+    admissionStatusCheckBtn: 'Check Admission Status',
+    admissionStatusCheckingBtn: 'Checking Status...',
+    admissionStatusNotFound:
+      'No admission application matched this Application Number and Date of Birth.',
+    admissionStatusParentNotifTitle: 'Official Approval Notification Sent for Registered Mobile',
+    admissionAutoLcTitle: 'Auto-Generated School Leaving Certificate (LC)',
+    admissionAutoLcNumberLabel: 'Official LC Number',
+    admissionDownloadLcBtn: 'Download Official LC PDF',
+    adminAdmissionsTab: 'Admissions',
+    adminNotifBellLabel: 'Live Notifications',
+    adminNotifEmpty: 'No admission notifications received yet.',
+    adminNotifMarkAllRead: 'Mark all read',
+    adminNotifNewBannerTitle: 'New Online Admission Received',
+    adminNotifViewAppBtn: 'View Full Details',
+    adminAdmTitle: 'Online Admission Applications',
+    adminAdmSubtitle:
+      'Verify parent/student Aadhaar & Old LC uploads, auto-generate LC on approval, and notify parents on their registered mobile number.',
+    adminAdmSearchPlaceholder: 'Search student, father/mother name, mobile, or application no...',
+    adminAdmAllStatuses: 'All Statuses',
+    adminAdmTotalKpi: 'Total Applications',
+    adminAdmPendingKpi: 'New / Pending',
+    adminAdmReviewKpi: 'Under Review',
+    adminAdmApprovedKpi: 'Approved',
+    adminAdmEmpty: 'No online admission applications submitted yet.',
+    adminAdmViewDetailsBtn: 'View All Details',
+    adminAdmDetailModalTitle: 'Complete Admission Application & Documents',
+    adminAdmDocsTitle: 'Uploaded Aadhaar Cards & Previous LC',
+    adminAdmLoadingDocs: 'Loading uploaded documents...',
+    adminAdmDownloadDocBtn: 'Download File',
+    adminAdmApproveQuickBtn: 'Approve Admission & Auto-Generate LC',
+    adminAdmParentAlertTitle: 'Notify Parent on Registered Mobile Number',
+    adminAdmSendWhatsappBtn: 'Send via WhatsApp',
+    adminAdmSendSmsBtn: 'Send SMS',
+    adminAdmCopyMsgBtn: 'Copy Message',
+    adminAdmCopiedBtn: 'Copied!',
+    adminAdmStatusLabel: 'Application Status',
+    adminAdmRemarksLabel: 'School Office Remarks (Optional)',
+    adminAdmRemarksPlaceholder: 'e.g. Documents verified, admission confirmed...',
+    adminAdmSaveReviewBtn: 'Save Status & Remarks',
+    adminAdmSavingReviewBtn: 'Updating...',
+    adminAdmDeleteBtn: 'Delete Application',
     footerCopyright: 'Shanti Shikshan Prachar Mandal · Shanti Hindi / Marathi Medium & High School',
     footerRights: 'Established 1970 · Official Online Marksheet Portal',
   },
@@ -451,6 +655,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     motto: 'विद्या विनयेन शोभते',
     portalSubtitle: 'आधिकारिक ऑनलाइन परीक्षा परिणाम एवं अंकपत्र पोर्टल',
     navStudentPortal: 'छात्र पोर्टल',
+    navAdmission: 'ऑनलाइन प्रवेश',
     navGradingScale: 'ग्रेडिंग प्रणाली',
     navAdminPortal: 'प्रशासन पोर्टल',
     adminLoginBtn: 'एडमिन लॉगिन',
@@ -668,6 +873,110 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       'बैकअप से मेल खाने वाले अंकपत्रों को अपडेट करता है और अन्य सभी लाइव रिकॉर्ड सुरक्षित रखता है।',
     vaultConfirmRestoreBtn: 'पुष्टि करें और रीस्टोर करें',
     vaultRestoringBtn: 'डिक्रिप्ट और रीस्टोर जारी है...',
+    admissionHeroEyebrow: 'ऑनलाइन प्रवेश आवेदन · कक्षा 1 से कक्षा 10',
+    admissionHeroTitle: 'विद्यालय में ऑनलाइन प्रवेश (Admission) के लिए आवेदन करें',
+    admissionHeroSubtitle:
+      'सभी अभिभावक घर बैठे अपने बच्चे, माता-पिता और पते का पूरा विवरण ऑनलाइन भर सकते हैं। फॉर्म सबमिट होते ही विद्यालय एडमिन को तुरंत लाइव सूचना मिल जाती है।',
+    admissionOpenCta: 'नया प्रवेश फॉर्म भरें',
+    admissionBannerTitle: 'नए सत्र के लिए ऑनलाइन प्रवेश शुरू',
+    admissionBannerDesc: 'अभिभावक घर बैठे अपने बच्चे का प्रवेश फॉर्म आसानी से भर सकते हैं।',
+    admissionSec1Title: '1. छात्र / छात्रा का विवरण',
+    admissionSec2Title: '2. माता-पिता / अभिभावक एवं संपर्क विवरण',
+    admissionSec3Title: '3. पूरा पता एवं घोषणा',
+    admissionStudentFullName: 'छात्र / छात्रा का पूरा नाम',
+    admissionGender: 'लिंग (Gender)',
+    admissionGenderMale: 'बालक (Male)',
+    admissionGenderFemale: 'बालिका (Female)',
+    admissionGenderOther: 'अन्य (Other)',
+    admissionDob: 'जन्म तिथि',
+    admissionClassApplying: 'प्रवेश हेतु कक्षा',
+    admissionMedium: 'माध्यम चुनें',
+    admissionAcademicYear: 'शैक्षणिक वर्ष',
+    admissionCategory: 'श्रेणी (Category)',
+    admissionPrevSchool: 'पिछले विद्यालय का नाम (वैकल्पिक)',
+    admissionPrevClass: 'पिछली उत्तीर्ण कक्षा (वैकल्पिक)',
+    admissionFatherName: 'पिता का पूरा नाम',
+    admissionMotherName: 'माता का पूरा नाम',
+    admissionParentPhone: 'अभिभावक मोबाइल नंबर',
+    admissionAltPhone: 'वैकल्पिक मोबाइल नंबर (वैकल्पिक)',
+    admissionParentEmail: 'अभिभावक ईमेल (वैकल्पिक)',
+    admissionParentOccupation: 'अभिभावक व्यवसाय (वैकल्पिक)',
+    admissionAddress: 'पूरा आवासीय पता',
+    admissionCity: 'शहर / गाँव',
+    admissionPincode: 'पिन कोड (6 अंक)',
+    admissionDeclaration:
+      'मैं घोषणा करता/करती हूँ कि ऊपर भरी गई छात्र, अभिभावक और पते की सभी जानकारी पूर्णतः सत्य एवं सही है।',
+    admissionDeclarationErr: 'कृपया फॉर्म जमा करने से पहले घोषणा बॉक्स पर टिक करें।',
+    admissionSubmitBtn: 'प्रवेश आवेदन जमा करें',
+    admissionSubmittingBtn: 'जमा हो रहा है व एडमिन को सूचना भेजी जा रही है...',
+    admissionSubmitFailed: 'प्रवेश फॉर्म जमा नहीं हो सका। कृपया पुनः प्रयास करें।',
+    admissionSuccessTitle: 'प्रवेश आवेदन सफलतापूर्वक जमा हो गया',
+    admissionSuccessSubtitle:
+      'आपके बच्चे का पूरा प्रवेश विवरण दर्ज कर लिया गया है और विद्यालय एडमिन को तुरंत लाइव नोटिफिकेशन भेज दिया गया है।',
+    admissionAppNoLabel: 'आवेदन क्रमांक (Application No.)',
+    admissionSubmittedAtLabel: 'जमा करने का समय',
+    admissionDownloadReceiptBtn: 'प्रवेश रसीद PDF डाउनलोड करें',
+    admissionSubmitAnotherBtn: 'एक और आवेदन भरें',
+    admissionModeNewTab: 'नया प्रवेश फॉर्म भरें',
+    admissionModeStatusTab: 'प्रवेश स्थिति जांचें',
+    admissionSec4Title: '4. अनिवार्य दस्तावेज़ अपलोड (आधार कार्ड एवं पुरानी LC)',
+    admissionSec4Hint:
+      'स्पष्ट JPG, PNG, WEBP फोटो या PDF अपलोड करें। सभी कक्षाओं के लिए पिता, माता और छात्र का आधार कार्ड अनिवार्य है। कक्षा 5वीं से 10वीं में प्रवेश के लिए पिछले स्कूल की पुरानी LC अनिवार्य है।',
+    admissionFatherAadhaarLabel: 'पिता का आधार कार्ड (Father Aadhaar)',
+    admissionMotherAadhaarLabel: 'माता का आधार कार्ड (Mother Aadhaar)',
+    admissionStudentAadhaarLabel: 'छात्र का आधार कार्ड (Student Aadhaar)',
+    admissionOldLcLabel: 'पिछले विद्यालय की पुरानी LC (Old Leaving Certificate)',
+    admissionOldLcMandatoryHint: 'कक्षा 5वीं से 10वीं में प्रवेश के लिए अनिवार्य',
+    admissionOldLcOptionalHint: 'कक्षा 1 से 4 के लिए वैकल्पिक',
+    admissionDocChooseBtn: 'फ़ाइल अपलोड करें (Image / PDF)',
+    admissionDocChangeBtn: 'फ़ाइल बदलें',
+    admissionDocProcessing: 'दस्तावेज़ तैयार हो रहा है...',
+    admissionDocUploadedLabel: 'अपलोड पूर्ण',
+    admissionStatusCardTitle: 'प्रवेश स्वीकृति की स्थिति एवं सूचना जांचें',
+    admissionStatusCardHint:
+      'अपना आवेदन क्रमांक (Application No.) और छात्र की जन्म तिथि दर्ज करके प्रवेश स्वीकृति की स्थिति और मोबाइल सूचना विवरण देखें।',
+    admissionStatusAppNoPlaceholder: 'उदा. ADM-2026-XXXXXX',
+    admissionStatusCheckBtn: 'प्रवेश स्थिति जांचें',
+    admissionStatusCheckingBtn: 'जांच हो रही है...',
+    admissionStatusNotFound:
+      'इस आवेदन क्रमांक और जन्म तिथि से मेल खाने वाला कोई प्रवेश आवेदन नहीं मिला।',
+    admissionStatusParentNotifTitle: 'पंजीकृत मोबाइल नंबर पर भेजी जाने वाली स्वीकृति सूचना',
+    admissionAutoLcTitle: 'स्वतः जारी विद्यालय छोड़ने का प्रमाण पत्र (Auto-Generated LC)',
+    admissionAutoLcNumberLabel: 'आधिकारिक LC क्रमांक',
+    admissionDownloadLcBtn: 'आधिकारिक LC PDF डाउनलोड करें',
+    adminAdmissionsTab: 'ऑनलाइन प्रवेश',
+    adminNotifBellLabel: 'लाइव नोटिफिकेशन',
+    adminNotifEmpty: 'अभी कोई नया प्रवेश नोटिफिकेशन नहीं आया है।',
+    adminNotifMarkAllRead: 'सभी पढ़ा हुआ मानें',
+    adminNotifNewBannerTitle: 'नया ऑनलाइन प्रवेश आवेदन प्राप्त हुआ',
+    adminNotifViewAppBtn: 'पूरा विवरण देखें',
+    adminAdmTitle: 'ऑनलाइन प्रवेश आवेदन सूची',
+    adminAdmSubtitle:
+      'माता-पिता व छात्र के आधार कार्ड और पुरानी LC जांचें, स्वीकृति पर स्वतः LC जारी करें और अभिभावक के नंबर पर सूचना भेजें।',
+    adminAdmSearchPlaceholder: 'छात्र, माता-पिता का नाम, मोबाइल या आवेदन नं. खोजें...',
+    adminAdmAllStatuses: 'सभी स्थितियाँ',
+    adminAdmTotalKpi: 'कुल आवेदन',
+    adminAdmPendingKpi: 'नए / लंबित',
+    adminAdmReviewKpi: 'समीक्षाधीन',
+    adminAdmApprovedKpi: 'स्वीकृत (Approved)',
+    adminAdmEmpty: 'अभी कोई ऑनलाइन प्रवेश आवेदन प्राप्त नहीं हुआ है।',
+    adminAdmViewDetailsBtn: 'पूरा विवरण देखें',
+    adminAdmDetailModalTitle: 'प्रवेश आवेदन का संपूर्ण विवरण एवं दस्तावेज़',
+    adminAdmDocsTitle: 'अपलोड किए गए आधार कार्ड व पुरानी LC',
+    adminAdmLoadingDocs: 'दस्तावेज़ लोड हो रहे हैं...',
+    adminAdmDownloadDocBtn: 'दस्तावेज़ डाउनलोड करें',
+    adminAdmApproveQuickBtn: 'प्रवेश स्वीकृत करें व ऑटो-LC बनाएं',
+    adminAdmParentAlertTitle: 'अभिभावक के मोबाइल नंबर पर सूचना भेजें',
+    adminAdmSendWhatsappBtn: 'WhatsApp पर भेजें',
+    adminAdmSendSmsBtn: 'SMS भेजें',
+    adminAdmCopyMsgBtn: 'संदेश कॉपी करें',
+    adminAdmCopiedBtn: 'कॉपी हो गया!',
+    adminAdmStatusLabel: 'आवेदन स्थिति',
+    adminAdmRemarksLabel: 'विद्यालय कार्यालय टिप्पणी (वैकल्पिक)',
+    adminAdmRemarksPlaceholder: 'उदा. दस्तावेज़ सत्यापित, प्रवेश स्वीकृत...',
+    adminAdmSaveReviewBtn: 'स्थिति व टिप्पणी सहेजें',
+    adminAdmSavingReviewBtn: 'अपडेट हो रहा है...',
+    adminAdmDeleteBtn: 'आवेदन हटाएं',
     footerCopyright: 'शांति शिक्षण प्रचार मंडल · शांति हिंदी / मराठी माध्यम एवं उच्च विद्यालय',
     footerRights: 'स्थापित 1970 · आधिकारिक ऑनलाइन अंकपत्र पोर्टल',
   },

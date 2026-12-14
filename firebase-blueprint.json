@@ -552,6 +552,401 @@
         "createdAtIso",
         "createdAt"
       ]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Student online admission application submitted by parents with full student, parent, and residential details.",
+      "type": "object",
+      "properties": {
+        "admissionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicationNo": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^ADM-\\d{4}-[A-Z0-9]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Male", "Female", "Other"]
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "medium": {
+          "type": "string",
+          "enum": ["Hindi", "Marathi", "English"]
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^\\d{4}-\\d{2,4}$"
+        },
+        "previousSchool": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "previousClass": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fatherName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "motherName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "parentPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^[0-9+\\-\\s]{10,16}$"
+        },
+        "alternatePhone": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "parentEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "parentOccupation": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "address": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^\\d{6}$"
+        },
+        "statusHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fatherAadhaarFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "motherAadhaarFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "studentAadhaarFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "oldLcFileName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED"]
+        },
+        "adminRemarks": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reviewedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lcNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "lcIssuedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "parentNotifiedAtIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "parentNotificationText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "submittedAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "admissionId",
+        "applicationNo",
+        "studentName",
+        "gender",
+        "dateOfBirth",
+        "className",
+        "medium",
+        "academicYear",
+        "previousSchool",
+        "previousClass",
+        "category",
+        "fatherName",
+        "motherName",
+        "parentPhone",
+        "alternatePhone",
+        "parentEmail",
+        "parentOccupation",
+        "address",
+        "city",
+        "pincode",
+        "statusHash",
+        "fatherAadhaarFileName",
+        "motherAadhaarFileName",
+        "studentAadhaarFileName",
+        "oldLcFileName",
+        "status",
+        "adminRemarks",
+        "reviewedBy",
+        "lcNumber",
+        "lcIssuedAtIso",
+        "parentNotifiedAtIso",
+        "parentNotificationText",
+        "submittedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdmissionDocuments": {
+      "title": "AdmissionDocuments",
+      "description": "Compressed parent and student Aadhaar card and previous LC document uploads readable exclusively by school administrators.",
+      "type": "object",
+      "properties": {
+        "admissionId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "applicationNo": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "fatherAadhaarFileName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "fatherAadhaarDataUrl": { "type": "string", "minLength": 20, "maxLength": 240000 },
+        "motherAadhaarFileName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "motherAadhaarDataUrl": { "type": "string", "minLength": 20, "maxLength": 240000 },
+        "studentAadhaarFileName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "studentAadhaarDataUrl": { "type": "string", "minLength": 20, "maxLength": 240000 },
+        "oldLcFileName": { "type": "string", "maxLength": 140 },
+        "oldLcDataUrl": { "type": "string", "maxLength": 240000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "admissionId",
+        "applicationNo",
+        "fatherAadhaarFileName",
+        "fatherAadhaarDataUrl",
+        "motherAadhaarFileName",
+        "motherAadhaarDataUrl",
+        "studentAadhaarFileName",
+        "studentAadhaarDataUrl",
+        "oldLcFileName",
+        "oldLcDataUrl",
+        "createdAt"
+      ]
+    },
+    "PublicAdmissionStatus": {
+      "title": "PublicAdmissionStatus",
+      "description": "Hash-keyed student admission status, notification, and auto-generated LC record accessible via exact SHA-256(APP_NO::DOB) lookup only.",
+      "type": "object",
+      "properties": {
+        "admissionId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "applicationNo": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "dateOfBirth": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "medium": { "type": "string", "enum": ["Hindi", "Marathi", "English"] },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "category": { "type": "string", "maxLength": 40 },
+        "previousSchool": { "type": "string", "maxLength": 120 },
+        "previousClass": { "type": "string", "maxLength": 40 },
+        "fatherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "motherName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "parentPhone": { "type": "string", "minLength": 10, "maxLength": 16 },
+        "address": { "type": "string", "minLength": 6, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "status": { "type": "string", "enum": ["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED"] },
+        "adminRemarks": { "type": "string", "maxLength": 300 },
+        "lcNumber": { "type": "string", "maxLength": 32 },
+        "lcIssuedAtIso": { "type": "string", "maxLength": 40 },
+        "parentNotifiedAtIso": { "type": "string", "maxLength": 40 },
+        "parentNotificationText": { "type": "string", "maxLength": 500 },
+        "submittedAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "admissionId",
+        "applicationNo",
+        "studentName",
+        "gender",
+        "dateOfBirth",
+        "className",
+        "medium",
+        "academicYear",
+        "category",
+        "previousSchool",
+        "previousClass",
+        "fatherName",
+        "motherName",
+        "parentPhone",
+        "address",
+        "city",
+        "pincode",
+        "status",
+        "adminRemarks",
+        "lcNumber",
+        "lcIssuedAtIso",
+        "parentNotifiedAtIso",
+        "parentNotificationText",
+        "submittedAtIso",
+        "updatedAt"
+      ]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Real-time notification sent to school administrators whenever a parent submits a new admission application.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["NEW_ADMISSION"]
+        },
+        "admissionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicationNo": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "pattern": "^ADM-\\d{4}-[A-Z0-9]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "medium": {
+          "type": "string",
+          "enum": ["Hindi", "Marathi", "English"]
+        },
+        "fatherName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "parentPhone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^[0-9+\\-\\s]{10,16}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 280
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "readBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "notificationId",
+        "type",
+        "admissionId",
+        "applicationNo",
+        "studentName",
+        "className",
+        "medium",
+        "fatherName",
+        "parentPhone",
+        "title",
+        "message",
+        "isRead",
+        "readBy",
+        "createdAtIso",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -596,6 +991,30 @@
         "$ref": "#/entities/VaultAuditLog"
       },
       "description": "Append-only immutable audit log of vault backup, download, and restore actions."
+    },
+    "/admissions/{admissionId}": {
+      "schema": {
+        "$ref": "#/entities/AdmissionApplication"
+      },
+      "description": "Parent-submitted student admission applications (admin-only reads/updates; public atomic creation with documents, status, and notification)."
+    },
+    "/admission_documents/{admissionId}": {
+      "schema": {
+        "$ref": "#/entities/AdmissionDocuments"
+      },
+      "description": "Compressed parent/student Aadhaar and old LC uploads restricted strictly to verified school administrators."
+    },
+    "/public_admission_status/{statusHash}": {
+      "schema": {
+        "$ref": "#/entities/PublicAdmissionStatus"
+      },
+      "description": "Verification-gated admission status, approval alert, and auto-generated LC keyed by SHA-256(APP_NO::DOB)."
+    },
+    "/admin_notifications/{notificationId}": {
+      "schema": {
+        "$ref": "#/entities/AdminNotification"
+      },
+      "description": "Real-time admin notifications atomically created on admission submission (admin-only read/update/delete)."
     }
   }
 }

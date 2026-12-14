@@ -7,8 +7,8 @@ interface HeaderProps {
   t: Translations;
   lang: Language;
   onToggleLanguage: (lang: Language) => void;
-  activeView: 'student' | 'admin';
-  onNavigate: (view: 'student' | 'admin', sectionId?: string) => void;
+  activeView: 'student' | 'admission' | 'admin';
+  onNavigate: (view: 'student' | 'admission' | 'admin', sectionId?: string) => void;
   isAdminAuthenticated: boolean;
   onLogout: () => void;
 }
@@ -52,17 +52,6 @@ export function Header({
             }`}
           >
             {t.navStudentPortal}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className={`py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer border-b-2 ${
-              activeView === 'admin'
-                ? 'border-amber-400 text-white'
-                : 'border-transparent hover:text-amber-300'
-            }`}
-          >
-            {t.navAdminPortal}
           </button>
         </nav>
 

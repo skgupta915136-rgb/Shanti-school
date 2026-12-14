@@ -239,3 +239,130 @@ export interface VaultMatchedStudentRecord {
   backupCreatedAtIso: string;
   record: MarksheetRecord;
 }
+
+export type AdmissionStatus = 'PENDING' | 'UNDER_REVIEW' | 'APPROVED' | 'REJECTED';
+
+export type GenderType = 'Male' | 'Female' | 'Other';
+
+export interface AdmissionInput {
+  studentName: string;
+  gender: GenderType;
+  dateOfBirth: string;
+  className: string;
+  medium: MediumType;
+  academicYear: string;
+  previousSchool: string;
+  previousClass: string;
+  category: string;
+  fatherName: string;
+  motherName: string;
+  parentPhone: string;
+  alternatePhone: string;
+  parentEmail: string;
+  parentOccupation: string;
+  address: string;
+  city: string;
+  pincode: string;
+}
+
+export interface AdmissionDocumentsInput {
+  fatherAadhaarFileName: string;
+  fatherAadhaarDataUrl: string;
+  motherAadhaarFileName: string;
+  motherAadhaarDataUrl: string;
+  studentAadhaarFileName: string;
+  studentAadhaarDataUrl: string;
+  oldLcFileName: string;
+  oldLcDataUrl: string;
+}
+
+export interface AdmissionDocumentsRecord extends AdmissionDocumentsInput {
+  admissionId: string;
+  applicationNo: string;
+  createdAtIso: string;
+}
+
+export interface AdmissionRecord extends AdmissionInput {
+  admissionId: string;
+  applicationNo: string;
+  statusHash: string;
+  fatherAadhaarFileName: string;
+  motherAadhaarFileName: string;
+  studentAadhaarFileName: string;
+  oldLcFileName: string;
+  status: AdmissionStatus;
+  adminRemarks: string;
+  reviewedBy: string;
+  lcNumber: string;
+  lcIssuedAtIso: string;
+  parentNotifiedAtIso: string;
+  parentNotificationText: string;
+  submittedAtIso: string;
+  createdAtIso: string;
+  updatedAtIso: string;
+}
+
+export interface PublicAdmissionStatusRecord {
+  admissionId: string;
+  applicationNo: string;
+  studentName: string;
+  gender: GenderType;
+  dateOfBirth: string;
+  className: string;
+  medium: MediumType;
+  academicYear: string;
+  category: string;
+  previousSchool: string;
+  previousClass: string;
+  fatherName: string;
+  motherName: string;
+  parentPhone: string;
+  address: string;
+  city: string;
+  pincode: string;
+  status: AdmissionStatus;
+  adminRemarks: string;
+  lcNumber: string;
+  lcIssuedAtIso: string;
+  parentNotifiedAtIso: string;
+  parentNotificationText: string;
+  submittedAtIso: string;
+  updatedAtIso: string;
+}
+
+export type AdmissionFieldErrors = Partial<
+  Record<
+    | keyof AdmissionInput
+    | 'fatherAadhaar'
+    | 'motherAadhaar'
+    | 'studentAadhaar'
+    | 'oldLc',
+    string
+  >
+>;
+
+export interface AdmissionStats {
+  total: number;
+  pending: number;
+  underReview: number;
+  approved: number;
+  rejected: number;
+}
+
+export interface AdminNotificationRecord {
+  notificationId: string;
+  type: 'NEW_ADMISSION';
+  admissionId: string;
+  applicationNo: string;
+  studentName: string;
+  className: string;
+  medium: MediumType;
+  fatherName: string;
+  parentPhone: string;
+  title: string;
+  message: string;
+  isRead: boolean;
+  readBy: string;
+  createdAtIso: string;
+}
+

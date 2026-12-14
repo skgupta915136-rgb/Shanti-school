@@ -3,6 +3,7 @@ import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { AdminDashboard } from './components/AdminDashboard';
 import { AdminLogin } from './components/AdminLogin';
+import { AdmissionPortal } from './components/AdmissionPortal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
 import { StudentPortal } from './components/StudentPortal';
@@ -11,9 +12,11 @@ import { TRANSLATIONS } from './i18n/translations';
 import { checkIsUserAdmin } from './services/marksheetService';
 import type { Language } from './types/marksheet';
 
-function getInitialView(): 'student' | 'admin' {
+function getInitialView(): 'student' | 'admission' | 'admin' {
   if (typeof window === 'undefined') return 'student';
-  return window.location.pathname.startsWith('/admin') ? 'admin' : 'student';
+  if (window.location.pathname.startsWith('/admin')) return 'admin';
+  if (window.location.pathname.startsWith('/admission')) return 'admission';
+  return 'student';
 }
 
 function getInitialLanguage(): Language {
@@ -24,7 +27,7 @@ function getInitialLanguage(): Language {
 
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
-  const [activeView, setActiveView] = useState<'student' | 'admin'>(getInitialView);
+  const [activeView, setActiveView] = useState<'student' | 'admission' | 'admin'>(getInitialView);
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -98,9 +101,17 @@ export default function App() {
     }
   };
 
-  const handleNavigate = (view: 'student' | 'admin', sectionId?: string) => {
+  const handleNavigate = (
+    view: 'student' | 'admission' | 'admin',
+    sectionId?: string
+  ) => {
     setActiveView(view);
-    const targetPath = view === 'admin' ? '/admin' : '/';
+    const targetPath =
+      view === 'admin'
+        ? '/admin'
+        : view === 'admission'
+          ? '/admission'
+          : '/';
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -135,7 +146,17 @@ export default function App() {
 
         <main className="flex-1">
           {activeView === 'student' ? (
-            <StudentPortal t={t} lang={lang} />
+            <StudentPortal
+              t={t}
+              lang={lang}
+              onOpenAdmission={() => handleNavigate('admission')}
+            />
+          ) : activeView === 'admission' ? (
+            <AdmissionPortal
+              t={t}
+              lang={lang}
+              onBackToPortal={() => handleNavigate('student')}
+            />
           ) : !authReady ? (
             <div className="py-24 flex flex-col items-center justify-center gap-3 text-slate-500">
               <Loader2 className="w-7 h-7 animate-spin text-amber-600" />

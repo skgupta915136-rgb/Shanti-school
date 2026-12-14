@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  Bell,
+  BellRing,
   CheckCircle2,
   Database,
   Download,
@@ -12,10 +14,22 @@ import {
   Search,
   ShieldCheck,
   Trash2,
+  UserPlus,
   Users,
   XCircle,
 } from 'lucide-react';
 import type { Translations } from '../i18n/translations';
+import {
+  deleteAdmissionAdmin,
+  deleteAllAdmissionsAdmin,
+  deleteAllNotificationsAdmin,
+  deleteNotificationAdmin,
+  fetchAllAdmissionsAdmin,
+  markAllNotificationsReadAdmin,
+  markNotificationReadAdmin,
+  subscribeAdminNotifications,
+  updateAdmissionStatusAdmin,
+} from '../services/admissionService';
 import {
   cleanupLegacySeedRecordsAdmin,
   deleteMarksheetAdmin,
@@ -29,6 +43,9 @@ import {
   runDailyAutoBackupIfDueAdmin,
 } from '../services/vaultService';
 import type {
+  AdminNotificationRecord,
+  AdmissionRecord,
+  AdmissionStatus,
   Language,
   MarksheetInput,
   MarksheetRecord,
@@ -38,6 +55,7 @@ import type {
   VaultScheduleRecord,
 } from '../types/marksheet';
 import { SCHOOL_DIVISIONS } from '../data/schoolConstants';
+import { countUnreadNotifications } from '../utils/admissionLogic';
 import {
   buildClassOverviews,
   computeDashboardStats,
@@ -45,11 +63,38 @@ import {
 } from '../utils/marksheetLogic';
 import { DEFAULT_BATCH_BACKUP_THRESHOLD } from '../utils/vaultLogic';
 import { downloadClassMarksheetsPdf } from '../utils/pdfGenerator';
+import { AdmissionsAdminPanel } from './AdmissionsAdminPanel';
 import { CsvImportModal } from './CsvImportModal';
 import { ManageAdminsModal } from './ManageAdminsModal';
 import { MarksheetCertificate } from './MarksheetCertificate';
 import { MarksheetFormModal } from './MarksheetFormModal';
 import { SchoolDataVault } from './SchoolDataVault';
+
+function playAdmissionChime(): void {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [587.33, 880].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+      gain.gain.setValueAtTime(0.08, now + idx * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.12);
+      osc.stop(now + idx * 0.12 + 0.26);
+    });
+  } catch {
+    // Browser autoplay policy may block sound before user interaction
+  }
+}
 
 interface AdminDashboardProps {
   user: User;
@@ -78,7 +123,19 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
   const [isClearingAll, setIsClearingAll] = useState(false);
   const [isAdminsModalOpen, setIsAdminsModalOpen] = useState(false);
   const [previewRecord, setPreviewRecord] = useState<MarksheetRecord | null>(null);
-  const [activeAdminTab, setActiveAdminTab] = useState<'records' | 'vault'>('records');
+  const [activeAdminTab, setActiveAdminTab] = useState<'records' | 'admissions' | 'vault'>('records');
+
+  // Online Admissions & Live Real-Time Notification State
+  const [admissions, setAdmissions] = useState<AdmissionRecord[]>([]);
+  const [isLoadingAdmissions, setIsLoadingAdmissions] = useState(false);
+  const [selectedAdmissionId, setSelectedAdmissionId] = useState<string | null>(null);
+  const [notifications, setNotifications] = useState<AdminNotificationRecord[]>([]);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [liveAdmissionAlert, setLiveAdmissionAlert] =
+    useState<AdminNotificationRecord | null>(null);
+  const knownNotifIdsRef = useRef<Set<string>>(new Set());
+  const notifInitializedRef = useRef(false);
+  const notifDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // School Data Vault State
   const [vaultBackups, setVaultBackups] = useState<VaultBackupRecord[]>([]);
@@ -87,6 +144,16 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
   const [isLoadingVault, setIsLoadingVault] = useState(false);
   const [vaultError, setVaultError] = useState<string | null>(null);
   const dailyAutoBackupCheckedRef = useRef(false);
+
+  const loadAdmissions = useCallback(async () => {
+    setIsLoadingAdmissions(true);
+    try {
+      const list = await fetchAllAdmissionsAdmin();
+      setAdmissions(list);
+    } finally {
+      setIsLoadingAdmissions(false);
+    }
+  }, []);
 
   const loadVaultState = useCallback(async () => {
     setIsLoadingVault(true);
@@ -127,8 +194,59 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
 
   useEffect(() => {
     void loadMarksheets();
+    void loadAdmissions();
     void loadVaultState();
-  }, [loadMarksheets, loadVaultState]);
+  }, [loadMarksheets, loadAdmissions, loadVaultState]);
+
+  // Real-Time Admin Notification listener for newly submitted online admissions
+  useEffect(() => {
+    if (!user?.uid) return;
+    notifInitializedRef.current = false;
+    knownNotifIdsRef.current = new Set();
+
+    const unsubscribe = subscribeAdminNotifications((nextList) => {
+      setNotifications(nextList);
+
+      if (!notifInitializedRef.current) {
+        notifInitializedRef.current = true;
+        for (const item of nextList) {
+          knownNotifIdsRef.current.add(item.notificationId);
+        }
+        return;
+      }
+
+      const newlyArrived = nextList.filter(
+        (item) => !knownNotifIdsRef.current.has(item.notificationId)
+      );
+      for (const item of nextList) {
+        knownNotifIdsRef.current.add(item.notificationId);
+      }
+
+      const unreadNew = newlyArrived.find((item) => !item.isRead);
+      if (unreadNew) {
+        playAdmissionChime();
+        setLiveAdmissionAlert(unreadNew);
+        void loadAdmissions();
+      }
+    });
+
+    return () => unsubscribe();
+  }, [user?.uid, loadAdmissions]);
+
+  // Close notification dropdown on outside click
+  useEffect(() => {
+    if (!isNotifOpen) return;
+    const handlePointerDown = (ev: MouseEvent) => {
+      if (
+        notifDropdownRef.current &&
+        !notifDropdownRef.current.contains(ev.target as Node)
+      ) {
+        setIsNotifOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [isNotifOpen]);
 
   // Automatic 24-hour scheduled daily backup + 1-year auto-expiry purge on active admin session + 15m interval
   useEffect(() => {
@@ -383,6 +501,80 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
     );
   }
 
+  const unreadNotifCount = useMemo(
+    () => countUnreadNotifications(notifications),
+    [notifications]
+  );
+
+  const handleOpenAdmissionFromNotif = async (notif: AdminNotificationRecord) => {
+    setIsNotifOpen(false);
+    setLiveAdmissionAlert(null);
+    setActiveAdminTab('admissions');
+    setSelectedAdmissionId(notif.admissionId);
+    if (!notif.isRead) {
+      try {
+        await markNotificationReadAdmin(notif.notificationId, user.uid);
+      } catch {
+        // Ignore read update failure
+      }
+    }
+    if (!admissions.some((a) => a.admissionId === notif.admissionId)) {
+      await loadAdmissions();
+    }
+  };
+
+  const handleMarkAllNotifsRead = async () => {
+    await markAllNotificationsReadAdmin(notifications, user.uid);
+    setLiveAdmissionAlert(null);
+  };
+
+  const handleUpdateAdmissionStatus = async (
+    record: AdmissionRecord,
+    status: AdmissionStatus,
+    adminRemarks: string
+  ) => {
+    const res = await updateAdmissionStatusAdmin({
+      record,
+      status,
+      adminRemarks,
+      adminUid: user.uid,
+    });
+    await loadAdmissions();
+    if (status === 'APPROVED') {
+      setStatusBanner(
+        `Approved ${record.studentName} · Auto-LC ${res.lcNumber} generated & notification prepared for ${record.parentPhone}.`
+      );
+    } else {
+      setStatusBanner(`Updated admission application status to ${status}.`);
+    }
+  };
+
+  const handleDeleteAdmission = async (record: AdmissionRecord) => {
+    await deleteAdmissionAdmin(record);
+    await loadAdmissions();
+    setStatusBanner(`Deleted admission application for ${record.studentName} (${record.applicationNo}).`);
+  };
+
+  const handleDeleteAllAdmissions = async (recordsToDelete: AdmissionRecord[]) => {
+    const count = await deleteAllAdmissionsAdmin(recordsToDelete);
+    setSelectedAdmissionId(null);
+    await loadAdmissions();
+    setStatusBanner(`Deleted all ${count} admission application(s).`);
+  };
+
+  const handleDeleteNotification = async (notificationId: string) => {
+    await deleteNotificationAdmin(notificationId);
+    if (liveAdmissionAlert?.notificationId === notificationId) {
+      setLiveAdmissionAlert(null);
+    }
+  };
+
+  const handleDeleteAllNotifications = async () => {
+    await deleteAllNotificationsAdmin(notifications);
+    setLiveAdmissionAlert(null);
+    setIsNotifOpen(false);
+  };
+
   const maxClassStudents = Math.max(
     1,
     ...classOverviews.map((c) => c.studentCount)
@@ -403,25 +595,141 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {/* Live Admission Notification Bell */}
+          <div ref={notifDropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setIsNotifOpen((prev) => !prev)}
+              aria-label={t.adminNotifBellLabel}
+              aria-expanded={isNotifOpen}
+              className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap transition-colors ${
+                unreadNotifCount > 0
+                  ? 'border-amber-400 bg-amber-50 hover:bg-amber-100 text-[#0B1F3A]'
+                  : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-700'
+              }`}
+            >
+              {unreadNotifCount > 0 ? (
+                <BellRing className="w-4 h-4 text-amber-600" />
+              ) : (
+                <Bell className="w-4 h-4 text-[#0B1F3A]" />
+              )}
+              <span className="hidden sm:inline">{t.adminNotifBellLabel}</span>
+              {unreadNotifCount > 0 && (
+                <span className="font-mono tabular-nums px-1.5 py-0.5 rounded bg-[#0B1F3A] text-amber-300 text-[11px] font-bold">
+                  {unreadNotifCount}
+                </span>
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setIsCsvOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer whitespace-nowrap"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-[#0B1F3A]" />
-            <span>{t.importCsvBtn}</span>
-          </button>
+            {isNotifOpen && (
+              <div
+                role="region"
+                aria-label="Live Admission Notifications"
+                className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-slate-200 rounded-xl shadow-xl z-40 overflow-hidden"
+              >
+                <div className="px-4 py-3 bg-[#0B1F3A] text-white flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    {t.adminNotifBellLabel} ({unreadNotifCount})
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {unreadNotifCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => void handleMarkAllNotifsRead()}
+                        className="text-[11px] font-semibold text-slate-200 hover:text-amber-300 underline cursor-pointer"
+                      >
+                        {t.adminNotifMarkAllRead}
+                      </button>
+                    )}
+                    {notifications.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteAllNotifications()}
+                        className="text-[11px] font-semibold text-red-300 hover:text-red-200 underline cursor-pointer"
+                      >
+                        {t.clearAllBtn}
+                      </button>
+                    )}
+                  </div>
+                </div>
 
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            disabled={filteredRecords.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-50 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer whitespace-nowrap"
-          >
-            <Download className="w-4 h-4 text-[#0B1F3A]" />
-            <span>{t.exportCsvBtn}</span>
-          </button>
+                {notifications.length === 0 ? (
+                  <p className="p-5 text-xs sm:text-sm text-slate-500 text-center">
+                    {t.adminNotifEmpty}
+                  </p>
+                ) : (
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-200">
+                    {notifications.map((notif) => (
+                      <div
+                        key={notif.notificationId}
+                        className={`flex items-start gap-2 px-4 py-3 hover:bg-slate-50 transition-colors ${
+                          notif.isRead ? 'bg-white' : 'bg-amber-50/70'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => void handleOpenAdmissionFromNotif(notif)}
+                          className="flex-1 text-left cursor-pointer min-w-0"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-xs font-bold text-[#0B1F3A]">
+                              {notif.title}
+                            </p>
+                            {!notif.isRead && (
+                              <span className="text-[10px] font-bold text-amber-700 shrink-0">
+                                NEW
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-600 mt-0.5">
+                            {notif.message}
+                          </p>
+                          <p className="font-mono text-[11px] text-slate-400 mt-1 tabular-nums">
+                            {new Date(notif.createdAtIso).toLocaleString('en-IN', {
+                              dateStyle: 'medium',
+                              timeStyle: 'short',
+                            })}
+                          </p>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteNotification(notif.notificationId)}
+                          aria-label={`Delete notification for ${notif.studentName}`}
+                          title={t.deleteAction}
+                          className="p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {activeAdminTab === 'records' && (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsCsvOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer whitespace-nowrap"
+              >
+                <FileSpreadsheet className="w-4 h-4 text-[#0B1F3A]" />
+                <span>{t.importCsvBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                disabled={filteredRecords.length === 0}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-50 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer whitespace-nowrap"
+              >
+                <Download className="w-4 h-4 text-[#0B1F3A]" />
+                <span>{t.exportCsvBtn}</span>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -432,7 +740,7 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
             <span>{t.manageAdminsBtn}</span>
           </button>
 
-          {records.length > 0 && (
+          {activeAdminTab === 'records' && records.length > 0 && (
             <button
               type="button"
               onClick={() => setIsClearAllOpen(true)}
@@ -443,18 +751,20 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => {
-              setEditingRecord(null);
-              setDefaultModalClass('Std. 10');
-              setIsFormOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B1F3A] hover:bg-[#132E54] text-white text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4 text-amber-400" />
-            <span>{t.addMarksheetBtn}</span>
-          </button>
+          {activeAdminTab === 'records' && (
+            <button
+              type="button"
+              onClick={() => {
+                setEditingRecord(null);
+                setDefaultModalClass('Std. 10');
+                setIsFormOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B1F3A] hover:bg-[#132E54] text-white text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4 text-amber-400" />
+              <span>{t.addMarksheetBtn}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -488,6 +798,32 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
         <button
           type="button"
           role="tab"
+          aria-selected={activeAdminTab === 'admissions'}
+          onClick={() => setActiveAdminTab('admissions')}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer transition-colors ${
+            activeAdminTab === 'admissions'
+              ? 'bg-[#0B1F3A] text-white'
+              : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
+          }`}
+        >
+          <UserPlus
+            className={`w-4 h-4 ${
+              activeAdminTab === 'admissions' ? 'text-amber-400' : 'text-amber-600'
+            }`}
+          />
+          <span>
+            {t.adminAdmissionsTab} ({admissions.length})
+          </span>
+          {unreadNotifCount > 0 && (
+            <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-[#0B1F3A] tabular-nums">
+              {unreadNotifCount}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          role="tab"
           aria-selected={activeAdminTab === 'vault'}
           onClick={() => setActiveAdminTab('vault')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold cursor-pointer transition-colors ${
@@ -512,6 +848,44 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
           )}
         </button>
       </div>
+
+      {liveAdmissionAlert && (
+        <div
+          role="alert"
+          className="rounded-xl border border-amber-300 bg-amber-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div className="flex items-start gap-3">
+            <BellRing className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
+                {t.adminNotifNewBannerTitle}
+              </p>
+              <p className="text-sm font-bold text-[#0B1F3A] mt-0.5">
+                {liveAdmissionAlert.title}
+              </p>
+              <p className="text-xs text-slate-700 mt-0.5">
+                {liveAdmissionAlert.message}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => void handleOpenAdmissionFromNotif(liveAdmissionAlert)}
+              className="px-3.5 py-2 rounded-lg bg-[#0B1F3A] hover:bg-[#132E54] text-white text-xs font-semibold cursor-pointer"
+            >
+              {t.adminNotifViewAppBtn}
+            </button>
+            <button
+              type="button"
+              onClick={() => setLiveAdmissionAlert(null)}
+              className="px-3 py-2 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-xs font-semibold text-slate-700 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {statusBanner && (
         <div
@@ -974,6 +1348,19 @@ export function AdminDashboard({ user, t, lang }: AdminDashboardProps) {
         )}
       </section>
         </>
+      ) : activeAdminTab === 'admissions' ? (
+        <AdmissionsAdminPanel
+          t={t}
+          lang={lang}
+          admissions={admissions}
+          isLoading={isLoadingAdmissions}
+          selectedAdmissionId={selectedAdmissionId}
+          onSelectAdmissionId={setSelectedAdmissionId}
+          onRefresh={loadAdmissions}
+          onUpdateStatus={handleUpdateAdmissionStatus}
+          onDeleteAdmission={handleDeleteAdmission}
+          onDeleteAllAdmissions={handleDeleteAllAdmissions}
+        />
       ) : (
         /* School Data Vault — Separate Dedicated Tab */
         <SchoolDataVault
